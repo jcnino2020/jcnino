@@ -91,7 +91,7 @@
       <div class="gallery-grid" id="main-grid"></div>
       <div id="load-more-wrap" class="gallery-load-more" hidden>
         <p id="load-more-status" class="gallery-load-more-status" aria-live="polite"></p>
-        <button id="load-more-btn" type="button" class="gallery-load-more-btn">Load 20 more</button>
+        <button id="load-more-btn" type="button" class="gallery-load-more-btn">Load 24 more</button>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@
   <script src="assets/gallery-order.js?v=session-72-20261107"></script>
   <script>
   const INITIAL_COUNT = 72;
-  const LOAD_MORE_STEP = 20;
+  const LOAD_MORE_STEP = 24;
   const allPhotos = shuffleGalleryPhotos(window.galleryData.framed.map((p, i) => {
     const base = p.file.replace(/\.[^/.]+$/, "");
     return {
