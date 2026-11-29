@@ -14,20 +14,20 @@ function page(storage = new Map(), random = Math.random) {
   vm.runInContext(script, context);
   return context.shuffleGalleryPhotos;
 }
-const framed = { sessionKey: 'framed', maxPhotos: 200, limit: 72 };
+const framed = { sessionKey: 'framed', maxPhotos: 400, limit: 72 };
 
-test('Framed selects 72 unique photos from at most 200 without mutating the source', () => {
-  const source = photos(210);
+test('Framed selects 72 unique photos from at most 400 without mutating the source', () => {
+  const source = photos(410);
   const result = page(new Map(), () => 0)(source, 0, framed);
   assert.equal(result.length, 72);
   assert.equal(new Set(result).size, 72);
-  assert.ok(result.every(photo => photo.id < 200));
-  assert.deepEqual(ids(source), Array.from({ length: 210 }, (_, i) => i));
+  assert.ok(result.every(photo => photo.id < 400));
+  assert.deepEqual(ids(source), Array.from({ length: 410 }, (_, i) => i));
 });
 
 test('refresh and returning to Framed preserve selection; a fresh session shuffles again', () => {
   const storage = new Map();
-  const source = photos(200);
+  const source = photos(400);
   const first = page(storage, () => 0)(source, 0, framed);
   const refreshed = page(storage, () => 0.99)(source, 0, framed);
   assert.deepEqual(ids(refreshed), ids(first));
