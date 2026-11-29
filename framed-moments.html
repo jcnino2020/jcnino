@@ -34,7 +34,7 @@
   <link rel="preload" href="assets/fonts/HelveticaNeue-Bold.woff2" as="font" type="font/woff2" crossorigin>
 
   <link rel="stylesheet" href="assets/tailwind.css?v=2">
-  <link rel="stylesheet" href="assets/portfolio.css?v=footer-minimal-20261105">
+  <link rel="stylesheet" href="assets/portfolio.css?v=load-more-20261130">
   <link rel="stylesheet" href="assets/viewer.css?v=inline-description-20261107">
 
   <link rel="stylesheet" href="assets/gallery-explore.css?v=card-controls-1">
@@ -89,6 +89,10 @@
   <section class="pt-2 pb-6 md:py-12">
     <div class="max-w-7xl mx-auto px-6 sm:px-10">
       <div class="gallery-grid" id="main-grid"></div>
+      <div id="load-more-wrap" class="gallery-load-more" hidden>
+        <p id="load-more-status" class="gallery-load-more-status" aria-live="polite"></p>
+        <button id="load-more-btn" type="button" class="gallery-load-more-btn">Load 20 more</button>
+      </div>
     </div>
   </section>
   <script src="assets/gallery-data.js"></script>
@@ -96,6 +100,8 @@
   <script src="/assets/gallery-media.js?v=gps-landmarks-20261107"></script>
   <script src="assets/gallery-order.js?v=session-72-20261107"></script>
   <script>
+  const INITIAL_COUNT = 72;
+  const LOAD_MORE_STEP = 20;
   const allPhotos = shuffleGalleryPhotos(window.galleryData.framed.map((p, i) => {
     const base = p.file.replace(/\.[^/.]+$/, "");
     return {
@@ -107,7 +113,9 @@
       alt: p.alt || ('Street and editorial photograph by JC Niñonuevo — ' + base),
       desc: p.desc || ''
     };
-  }), 0, { sessionKey: 'framed', maxPhotos: 400, limit: 72 });
+  }), 0, { sessionKey: 'framed', maxPhotos: 400 });
+  const visiblePhotos = [];
+  let renderedCount = 0;
 
   function buildCard(p, gallery, index) {
     const wrap = document.createElement('div');
@@ -189,12 +197,61 @@
     return wrap;
   }
 
+  function updateLoadMoreUI() {
+    const total = allPhotos.length;
+    const remaining = total - renderedCount;
+    const countEl = document.getElementById('photo-count');
+    if (countEl) {
+      countEl.textContent = remaining > 0
+        ? `Showing ${renderedCount} of ${total} photos`
+        : `${total} ${total === 1 ? 'photo' : 'photos'}`;
+    }
+    const wrap = document.getElementById('load-more-wrap');
+    const status = document.getElementById('load-more-status');
+    const btn = document.getElementById('load-more-btn');
+    if (!wrap || !status || !btn) return;
+    if (remaining > 0) {
+      const nextBatch = Math.min(LOAD_MORE_STEP, remaining);
+      wrap.hidden = false;
+      btn.hidden = false;
+      btn.textContent = `Load ${nextBatch} more`;
+      status.textContent = `Showing ${renderedCount} of ${total} photos`;
+    } else if (total > INITIAL_COUNT) {
+      wrap.hidden = false;
+      btn.hidden = true;
+      status.textContent = `All ${total} photos loaded`;
+    } else {
+      wrap.hidden = true;
+    }
+  }
+
+  function appendPhotos(count) {
+    const grid = document.getElementById('main-grid');
+    if (!grid || renderedCount >= allPhotos.length) return;
+    const batch = allPhotos.slice(renderedCount, renderedCount + count);
+    const fragment = document.createDocumentFragment();
+    batch.forEach((p, offset) => {
+      visiblePhotos.push(p);
+      fragment.appendChild(buildCard(p, visiblePhotos, renderedCount + offset));
+    });
+    renderedCount += batch.length;
+    grid.appendChild(fragment);
+    updateLoadMoreUI();
+  }
+
   function renderGrid() {
     const grid = document.getElementById('main-grid');
-    if(!grid) return;
+    if (!grid) return;
     grid.innerHTML = '';
-    document.getElementById('photo-count').textContent = allPhotos.length + ' photos';
-    allPhotos.forEach((p, index) => grid.appendChild(buildCard(p, allPhotos, index)));
+    visiblePhotos.length = 0;
+    renderedCount = 0;
+    appendPhotos(INITIAL_COUNT);
+
+    const btn = document.getElementById('load-more-btn');
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', () => appendPhotos(LOAD_MORE_STEP));
+    }
 
     // Photos remain visible while individual images load.
   }
