@@ -221,9 +221,9 @@
 @media(min-width:768px){.viewer-header{padding-inline:max(40px,calc((100% - 1280px)/2 + 40px))}}
 .viewer-photo-heading{min-width:0;flex:1}.viewer-photo-heading h2{font-size:16px;font-weight:500;line-height:1.4;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.viewer-photo-heading p{font-size:12px;color:#aaa;line-height:1.5;margin:4px 0 0}.viewer-photo-heading p:empty{display:none}
 .enhanced-viewer #lightbox-toolbar{position:static;inset:auto;translate:none;transform:none;display:flex;gap:8px;width:auto;max-width:none;padding:0;background:none;backdrop-filter:none;border:0;border-radius:0;box-shadow:none}
-.enhanced-viewer #lightbox .viewer-actions button,.enhanced-viewer #lightbox .lightbox__close{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:10px 12px;border:1px solid #3b3b3b;border-radius:5px;background:#191919;color:#eee;font-size:13px;font-weight:500;cursor:pointer;box-sizing:border-box}
-.enhanced-viewer #lightbox .viewer-actions button:hover,.enhanced-viewer #lightbox .lightbox__close:hover{background:#303030}
-.enhanced-viewer #lightbox .lightbox__close{position:static;flex-shrink:0;margin-left:8px;padding:10px;background:transparent;border-color:transparent}
+.enhanced-viewer #lightbox .viewer-actions button,.enhanced-viewer #lightbox .lightbox__close{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;min-width:40px;padding:0 16px;border:1px solid rgba(255,255,255,.22);border-radius:9999px;background:#0f0f0f;color:#eee;font-size:13px;font-weight:500;letter-spacing:-.01em;cursor:pointer;box-sizing:border-box}
+.enhanced-viewer #lightbox .viewer-actions button:hover,.enhanced-viewer #lightbox .lightbox__close:hover{background:#1f1f1f;color:#fff;border-color:rgba(255,255,255,.35)}
+.enhanced-viewer #lightbox .lightbox__close{position:static;flex-shrink:0;margin-left:8px;width:44px;height:44px;padding:0;background:transparent;border-color:transparent}
 .enhanced-viewer #lightbox #lightbox-desc-divider{display:none!important}
 .enhanced-viewer #lightbox-desc-wrapper{position:static;display:block}
 .enhanced-viewer #lightbox #lightbox-desc-tooltip{position:fixed;inset:100px 24px 88px auto;translate:none;transform:none;width:320px;max-width:none;max-height:none;margin:0;padding:22px;border:1px solid #383838;border-radius:8px;background:#161616;backdrop-filter:none;box-shadow:none;opacity:1;pointer-events:auto;overflow-y:auto;box-sizing:border-box;text-align:left;transition:none}
@@ -236,8 +236,8 @@
 .enhanced-viewer #lightbox-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:0;box-shadow:none;touch-action:none}
 .viewer-details-open .viewer-stage{right:368px}
 .enhanced-viewer #lightbox-loader{position:absolute;inset:0;align-items:center;justify-content:center;pointer-events:none}
-.viewer-bottom{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:min(420px,calc(100vw - 32px));padding:6px;background:#141414;border:1px solid #333;border-radius:6px;box-sizing:border-box}
-.viewer-bottom button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:8px 12px;color:#eee;background:transparent;border:0;border-radius:4px;font-size:13px;font-weight:500;cursor:pointer}.viewer-bottom button:hover{background:#303030}
+.viewer-bottom{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;width:min(420px,calc(100vw - 32px));padding:5px;background:#0f0f0f;border:1px solid #262626;border-radius:9999px;box-sizing:border-box}
+.viewer-bottom button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 14px;color:#eee;background:transparent;border:0;border-radius:9999px;font-size:13px;font-weight:500;cursor:pointer}.viewer-bottom button:hover{background:#1f1f1f;color:#fff}
 .enhanced-viewer #lightbox-counter{padding:0 8px;margin:0;font-size:13px;font-weight:500;white-space:nowrap;color:#bbb;font-variant-numeric:tabular-nums}
 .enhanced-viewer #lightbox button:focus-visible{outline:2px solid #ddd;outline-offset:3px}
 @media(max-width:767px){
@@ -280,9 +280,10 @@
 .enhanced-viewer #lightbox .viewer-stage{bottom:225px}
 .enhanced-viewer #lightbox #lightbox-desc-tooltip{bottom:225px}
 .viewer-tools{display:flex;align-items:center;justify-content:center;gap:8px;max-width:100%;flex-wrap:wrap}
-.viewer-tools button,.viewer-tools select,.viewer-image-error button{min-height:44px;padding:8px 12px;border:1px solid #444;border-radius:5px;background:#1a1a1a;color:#eee;font-size:12px;cursor:pointer}
+.viewer-tools button,.viewer-tools select,.viewer-image-error button{min-height:40px;padding:0 14px;border:1px solid #2e2e2e;border-radius:9999px;background:#0f0f0f;color:#eee;font-size:12px;font-weight:500;cursor:pointer}
+.viewer-tools button:hover,.viewer-image-error button:hover{background:#1f1f1f;color:#fff;border-color:rgba(255,255,255,.32)}
 .viewer-tools button:disabled{opacity:.45;cursor:default}.viewer-tools [hidden],.viewer-image-error[hidden]{display:none!important}
-.viewer-tools select{color-scheme:dark}.viewer-tools [aria-pressed=true]{background:#eee;color:#111}
+.viewer-tools select{color-scheme:dark}.viewer-tools [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 /* Keep the thumbnail filmstrip hidden until it is needed again. */
 .viewer-thumbnails{display:none;gap:7px;max-width:min(900px,100%);height:52px;overflow-x:auto;overflow-y:hidden;padding:3px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#555 #141414}
 .viewer-thumb{width:64px;min-width:64px;height:44px;border:2px solid transparent;background:#222;border-radius:3px;overflow:hidden;padding:0;cursor:pointer;opacity:.6}
@@ -372,7 +373,8 @@
 .photo-capture-details dd a:hover{color:#fff;text-decoration-color:currentColor}
 
 .photo-description-editor{margin-top:16px;font-size:14px}
-.photo-description-editor button{padding:8px 12px;border:1px solid #555;border-radius:6px;cursor:pointer;color:#eee;background:#222}
+.photo-description-editor button{padding:8px 16px;border:1px solid rgba(255,255,255,.24);border-radius:9999px;cursor:pointer;color:#fff;background:#0f0f0f;font-size:13px;font-weight:500}
+.photo-description-editor button:hover{background:#fff;color:#000;border-color:#fff}
 .photo-description-editor button:hover{border-color:#aaa}
 .photo-description-editor label{display:block;font-weight:600}
 .photo-description-editor textarea{display:block;box-sizing:border-box;width:100%;margin:8px 0;padding:10px;border:1px solid #777;border-radius:6px;background:#111;color:#fff;font:inherit;resize:vertical;min-height:100px}
