@@ -645,13 +645,14 @@ function syncLightbox(direction = null) {
             if (descText && descWrapper) {
                 if (descVal || captureHtml) {
                     if (descVal.includes('•')) {
-                        const parts = descVal.split('•').map(s => escapeGalleryText(s.trim()));
-                        const title = parts[0];
-                        const locParts = parts.slice(1).flatMap(p => p.split(',').map(s => s.trim()));
-                        const locHTML = locParts.map(lp => `<span class="text-white/75 text-xs sm:text-sm font-medium tracking-wide">${lp}</span>`).join('');
-                        descText.innerHTML = `<div class="flex flex-col gap-0.5"><span class="font-bold text-white text-sm sm:text-base leading-snug">${title}</span>${locHTML}</div>`;
+                        const parts = descVal.split('•').map(s => escapeGalleryText(s.trim())).filter(Boolean);
+                        const title = parts[0] || '';
+                        const subtitle = parts.slice(1).join(' · ');
+                        descText.innerHTML = `<div class="photo-details-hero"><h4 class="photo-details-title">${title}</h4>${subtitle ? `<p class="photo-details-sub">${subtitle}</p>` : ''}</div>`;
+                    } else if (descVal) {
+                        descText.innerHTML = `<div class="photo-details-hero"><h4 class="photo-details-title">${escapeGalleryText(descVal)}</h4></div>`;
                     } else {
-                        descText.textContent = descVal;
+                        descText.innerHTML = '';
                     }
                     attachPhotoDescriptionEditor(descText, p);
                     if (captureHtml) {
@@ -914,19 +915,45 @@ function compactPhotoPlace(result) {
 }
 function photoCameraDetails(photo) {
     photo = { ...photo };
-    if (photo.dateTaken) {
+    let dateText = '';
+    if (typeof photo.dateTaken === 'string' && photo.dateTaken.trim()) {
         const date = new Date(photo.dateTaken.replace(/^(\d{4}):(\d{2}):(\d{2})/, '$1-$2-$3').replace(' ', 'T'));
-        if (!Number.isNaN(date.getTime())) photo.dateTaken = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+        dateText = !Number.isNaN(date.getTime())
+            ? date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' · ' + date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+            : photo.dateTaken.trim();
     }
-    const labels = [['camera','Camera'],['lens','Lens'],['focalLength','Focal length'],['aperture','Aperture'],['shutter','Shutter speed'],['iso','ISO'],['dateTaken','Date taken']];
-    const rows = labels.filter(([key]) => typeof photo?.[key] === 'string' && photo[key].trim());
-    if (!rows.length) return '';
-    return '<section class="photo-capture-details" aria-label="Camera details"><h3>Camera details</h3><dl>' + rows.map(([key,label]) => {
-        const value = key === 'camera' ? cameraDisplayName(photo[key]) : photo[key];
-        const text = escapeGalleryText(value);
-        const content = ['camera', 'lens'].includes(key) ? '<a href="https://www.google.com/search?q=' + encodeURIComponent(value) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>' : text;
-        return '<div><dt>' + label + '</dt><dd>' + content + '</dd></div>';
-    }).join('') + '</dl></section>';
+    const exposureSpecs = [['focalLength','Focal'],['aperture','Aperture'],['shutter','Shutter'],['iso','ISO']]
+        .filter(([key]) => typeof photo?.[key] === 'string' && photo[key].trim())
+        .map(([key, label]) => [label, escapeGalleryText(photo[key].trim())]);
+    const gearItems = [];
+    if (typeof photo?.camera === 'string' && photo.camera.trim()) {
+        const val = cameraDisplayName(photo.camera.trim());
+        gearItems.push({
+            value: val,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>'
+        });
+    }
+    if (typeof photo?.lens === 'string' && photo.lens.trim()) {
+        const val = photo.lens.trim();
+        gearItems.push({
+            value: val,
+            icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>'
+        });
+    }
+    if (!dateText && !exposureSpecs.length && !gearItems.length) return '';
+    let html = '<section class="photo-capture-details" aria-label="Camera details">';
+    if (dateText) html += '<p class="photo-details-date">' + escapeGalleryText(dateText) + '</p>';
+    if (exposureSpecs.length) {
+        html += '<div class="photo-exposure-strip" aria-label="Exposure settings">' +
+            exposureSpecs.map(([label, value]) => '<div class="photo-exposure-stat"><strong>' + value + '</strong><span>' + label + '</span></div>').join('') +
+            '</div>';
+    }
+    if (gearItems.length) {
+        html += '<h3 class="photo-details-label">Gear</h3><div class="photo-gear-pills">' +
+            gearItems.map(item => '<a class="photo-gear-pill" href="https://www.google.com/search?q=' + encodeURIComponent(item.value) + '" target="_blank" rel="noopener noreferrer">' + item.icon + '<span>' + escapeGalleryText(item.value) + '</span></a>').join('') +
+            '</div>';
+    }
+    return html + '</section>';
 }
 
 function attachPhotoDescriptionEditor(root, photo) {
