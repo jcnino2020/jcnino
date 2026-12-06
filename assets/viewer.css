@@ -396,7 +396,7 @@
 .enhanced-viewer #lightbox{background:#000}
 .enhanced-viewer #lightbox:not(.hidden){display:block}
 .enhanced-viewer #lightbox .viewer-stage{position:absolute;inset:0;margin:0;padding:0;z-index:1;display:flex;align-items:center;justify-content:center}
-.enhanced-viewer #lightbox-img{max-width:100vw;max-height:100dvh;width:auto;height:auto;object-fit:contain;cursor:pointer}
+.enhanced-viewer #lightbox-img{max-width:100vw;max-height:100dvh;width:auto;height:auto;object-fit:contain;cursor:pointer;will-change:auto}
 .enhanced-viewer #lightbox .viewer-header{position:absolute;inset:0 0 auto;min-height:0;padding:18px 28px 40px;border-bottom:0;background:linear-gradient(to bottom,rgba(0,0,0,.78) 0%,rgba(0,0,0,.38) 62%,rgba(0,0,0,0) 100%);z-index:4;transition:opacity 260ms cubic-bezier(.16,1,.3,1),transform 260ms cubic-bezier(.16,1,.3,1)}
 .enhanced-viewer #lightbox .viewer-photo-heading h2,
 .enhanced-viewer #lightbox .viewer-photo-heading p{text-shadow:0 1px 8px rgba(0,0,0,.85)}

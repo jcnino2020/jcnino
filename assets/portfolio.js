@@ -1166,20 +1166,50 @@ function nextImage() {
     preloadNearbyImages(currentGallery, currentIndex);
 }
 
-const lightboxZoom = { scale: 1, x: 0, y: 0, pointers: new Map() };
+const lightboxZoom = { scale: 1, x: 0, y: 0, baseW: 0, baseH: 0, pointers: new Map() };
 
 function applyLightboxZoom(scale, x = lightboxZoom.x, y = lightboxZoom.y) {
     if (!document.body.classList.contains('enhanced-viewer')) return;
     const img = document.getElementById('lightbox-img');
     if (!img) return;
-    lightboxZoom.scale = Math.max(1, Math.min(4, scale));
-    const maxX = img.clientWidth * (lightboxZoom.scale - 1) / 2;
-    const maxY = img.clientHeight * (lightboxZoom.scale - 1) / 2;
-    lightboxZoom.x = Math.max(-maxX, Math.min(maxX, x));
-    lightboxZoom.y = Math.max(-maxY, Math.min(maxY, y));
-    img.style.scale = String(lightboxZoom.scale);
-    img.style.translate = `${lightboxZoom.x}px ${lightboxZoom.y}px`;
-    const zoomed = lightboxZoom.scale > 1;
+    const nextScale = Math.max(1, Math.min(4, scale));
+    if (nextScale > 1 && (!lightboxZoom.baseW || !lightboxZoom.baseH)) {
+        lightboxZoom.baseW = img.clientWidth;
+        lightboxZoom.baseH = img.clientHeight;
+    }
+    lightboxZoom.scale = nextScale;
+    const zoomed = lightboxZoom.scale > 1 && lightboxZoom.baseW > 0 && lightboxZoom.baseH > 0;
+    if (zoomed) {
+        const stage = img.parentElement;
+        const zoomedW = lightboxZoom.baseW * lightboxZoom.scale;
+        const zoomedH = lightboxZoom.baseH * lightboxZoom.scale;
+        const stageW = stage?.clientWidth || window.innerWidth;
+        const stageH = stage?.clientHeight || window.innerHeight;
+        const maxX = Math.max(0, (zoomedW - stageW) / 2);
+        const maxY = Math.max(0, (zoomedH - stageH) / 2);
+        lightboxZoom.x = Math.max(-maxX, Math.min(maxX, x));
+        lightboxZoom.y = Math.max(-maxY, Math.min(maxY, y));
+        img.style.width = `${zoomedW}px`;
+        img.style.height = `${zoomedH}px`;
+        img.style.maxWidth = 'none';
+        img.style.maxHeight = 'none';
+        img.style.flexShrink = '0';
+        img.style.scale = '';
+        img.style.translate = `${lightboxZoom.x}px ${lightboxZoom.y}px`;
+    } else {
+        lightboxZoom.scale = 1;
+        lightboxZoom.x = 0;
+        lightboxZoom.y = 0;
+        lightboxZoom.baseW = 0;
+        lightboxZoom.baseH = 0;
+        img.style.width = '';
+        img.style.height = '';
+        img.style.maxWidth = '';
+        img.style.maxHeight = '';
+        img.style.flexShrink = '';
+        img.style.scale = '';
+        img.style.translate = '';
+    }
     document.getElementById('lightbox')?.classList.toggle('is-zoomed', zoomed);
     const button = document.getElementById('lightbox-zoom-btn');
     if (button) {
