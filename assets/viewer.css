@@ -272,10 +272,10 @@
 .photo-location .photo-location-landmark{font-weight:600;overflow-wrap:anywhere}
 .photo-location small{display:block;color:#bbb;font-size:11px;line-height:1.5;margin-bottom:14px}
 .photo-location-map{display:block;width:100%;height:210px;border-radius:4px;background:#242424;overflow:hidden}
-.photo-location a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;margin-top:12px;border-radius:9999px;border:1px solid #262626;background:transparent;color:#b8b8b8;font-size:12px;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background-color 180ms cubic-bezier(.16,1,.3,1),color 180ms cubic-bezier(.16,1,.3,1),border-color 180ms cubic-bezier(.16,1,.3,1),transform 140ms cubic-bezier(.16,1,.3,1)}
-.photo-location a:hover{background:#0f0f0f;color:#fff;border-color:rgba(255,255,255,.28)}
-.photo-location a:active{transform:scale(.98)}
-.photo-location a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.photo-location>a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;margin-top:12px;border-radius:9999px;border:1px solid #262626;background:transparent;color:#b8b8b8;font-size:12px;font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:background-color 180ms cubic-bezier(.16,1,.3,1),color 180ms cubic-bezier(.16,1,.3,1),border-color 180ms cubic-bezier(.16,1,.3,1),transform 140ms cubic-bezier(.16,1,.3,1)}
+.photo-location>a:hover{background:#0f0f0f;color:#fff;border-color:rgba(255,255,255,.28)}
+.photo-location>a:active{transform:scale(.98)}
+.photo-location>a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* Collection browsing and optional photo tools share a compact footer. */
 .viewer-footer{position:absolute;bottom:max(10px,env(safe-area-inset-bottom));left:24px;right:24px;display:flex;flex-direction:column;align-items:center;gap:8px}
@@ -435,15 +435,19 @@
  .enhanced-viewer #lightbox .viewer-header{position:absolute;inset:0 0 auto;min-height:0;padding:14px 16px 32px;z-index:4}
  .enhanced-viewer #lightbox .viewer-footer{position:absolute;inset:auto 0 0;padding:28px 12px max(12px,env(safe-area-inset-bottom));z-index:4}
  .enhanced-viewer #lightbox .viewer-bottom{position:static;margin:0}
- .enhanced-viewer #lightbox #lightbox-desc-tooltip{inset:auto 0 0;left:0;right:0;bottom:0;top:auto;width:auto;max-height:70dvh;padding:20px 20px max(24px,env(safe-area-inset-bottom));border:1px solid #262626;border-bottom:0;border-radius:18px 18px 0 0;background:rgba(14,14,14,.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:6}
+ .enhanced-viewer #lightbox.viewer-details-open .viewer-header{z-index:7;padding-bottom:14px}
+ .enhanced-viewer #lightbox.viewer-details-open .viewer-footer{display:none}
+ .enhanced-viewer #lightbox.viewer-details-open .viewer-stage{top:116px;bottom:62dvh;left:0;right:0;padding:8px 12px;box-sizing:border-box}
+ .enhanced-viewer #lightbox.viewer-details-open #lightbox-img{max-width:100%;max-height:100%}
+ .enhanced-viewer #lightbox #lightbox-desc-tooltip{inset:auto 0 0;left:0;right:0;bottom:0;top:auto;width:auto;height:62dvh;max-height:62dvh;padding:20px 20px max(28px,env(safe-area-inset-bottom));border:1px solid #262626;border-bottom:0;border-radius:18px 18px 0 0;background:rgba(14,14,14,.98);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:8}
 }
 @media(prefers-reduced-motion:reduce){
  .enhanced-viewer #lightbox .viewer-header,
  .enhanced-viewer #lightbox .viewer-footer{transition:opacity 120ms ease}
  .enhanced-viewer #lightbox.viewer-chrome-hidden:not(.viewer-details-open) .viewer-header,
  .enhanced-viewer #lightbox.viewer-chrome-hidden:not(.viewer-details-open) .viewer-footer{transform:none}
- .photo-location a,.photo-coordinate-disclosure summary,.photo-coordinate-disclosure summary::before{transition:none}
- .photo-location a:active,.photo-coordinate-disclosure summary:active{transform:none}
+ .photo-location>a,.photo-coordinate-disclosure summary,.photo-coordinate-disclosure summary::before{transition:none}
+ .photo-location>a:active,.photo-coordinate-disclosure summary:active{transform:none}
 }
 
 /* Option A: Photo details drawer — exposure strip + gear pills + clean hierarchy. */
