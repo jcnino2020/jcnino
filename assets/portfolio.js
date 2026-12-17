@@ -93,7 +93,7 @@ const navHtml = `
 
 
 const imageLightboxHtml = `
-<div id="lightbox" class="photo-viewer hidden" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+<div id="lightbox" class="photo-viewer hidden" role="dialog" aria-modal="true" aria-label="Photo viewer" tabindex="-1" hidden>
   <div class="viewer-header">
     <div class="viewer-photo-heading"><h2 id="viewer-photo-title">Photograph</h2><p id="viewer-photo-location"></p></div>
     <div id="lightbox-toolbar" class="viewer-actions">
@@ -110,7 +110,7 @@ const imageLightboxHtml = `
 `;
 
 const videoLightboxHtml = `
-<div id="video-lightbox" class="fixed inset-0 z-[9999] bg-black/98 hidden flex-col items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-label="Video player" hidden>
+<div id="video-lightbox" class="fixed inset-0 z-[9999] bg-black/98 hidden flex-col items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-label="Video player" tabindex="-1" hidden>
   <div class="film-grain"></div>
   <button onclick="closeVideoLightbox()" aria-label="Close video player"
     class="video-lightbox__close absolute top-6 right-6 z-50 w-12 h-12 flex items-center justify-center text-white bg-black/50 backdrop-blur-md hover:bg-white/10 transition-all rounded-full border border-white/10">
@@ -524,6 +524,21 @@ function settleViewerDrag(img, lb) {
     animateViewer(lb, [{ opacity: backdropOpacity }, { opacity: 1 }], 180);
 }
 
+function focusLightboxModal(lb, closeSelector, triggerEl) {
+    const activeTrigger = triggerEl || document.activeElement;
+    const keyboardOpened = Boolean(
+        activeTrigger && typeof activeTrigger.matches === 'function' && activeTrigger.matches(':focus-visible')
+    );
+    const target = keyboardOpened
+        ? (lb.querySelector(closeSelector) || lb.querySelector('button') || lb)
+        : lb;
+    setTimeout(() => {
+        if (target && typeof target.focus === 'function') {
+            target.focus({ preventScroll: true });
+        }
+    }, 60);
+}
+
 function openLightbox(photo, gallery, triggerEl) {
     lastFocusedElement = triggerEl || document.activeElement;
     globalThis.PhotoViewerFeatures?.onOpen();
@@ -540,17 +555,14 @@ function openLightbox(photo, gallery, triggerEl) {
     lb.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
 
+    // Focus close button only when opened via keyboard; otherwise focus the dialog container
+    focusLightboxModal(lb, '.lightbox__close', triggerEl);
+
     // Isolate background for assistive tech
     const mainContent = document.getElementById('main-content');
     if (mainContent) mainContent.setAttribute('inert', '');
     const mainNav = document.getElementById('main-nav');
     if (mainNav) mainNav.setAttribute('inert', '');
-
-    // Focus close button
-    const closeBtn = lb.querySelector('.lightbox__close') || lb.querySelector('button');
-    if (closeBtn) {
-        setTimeout(() => closeBtn.focus(), 60);
-    }
 
     // GSAP: fade in the backdrop
     if (useGsapViewer()) {
@@ -1809,17 +1821,14 @@ function openVideoLightbox(src, title, triggerEl) {
     lb.removeAttribute('hidden');
     document.body.style.overflow = 'hidden';
 
+    // Focus close button only when opened via keyboard; otherwise focus the dialog container
+    focusLightboxModal(lb, '.video-lightbox__close', triggerEl);
+
     // Isolate background for assistive tech
     const mainContent = document.getElementById('main-content');
     if (mainContent) mainContent.setAttribute('inert', '');
     const mainNav = document.getElementById('main-nav');
     if (mainNav) mainNav.setAttribute('inert', '');
-
-    // Focus close button
-    const closeBtn = lb.querySelector('.video-lightbox__close') || lb.querySelector('button');
-    if (closeBtn) {
-        setTimeout(() => closeBtn.focus(), 60);
-    }
 
     updateVideoLightboxLikeUI();
     trackImageView(youtubeId);

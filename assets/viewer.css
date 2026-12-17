@@ -240,6 +240,7 @@
 .viewer-bottom button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:40px;padding:0 14px;color:#eee;background:transparent;border:0;border-radius:9999px;font-size:13px;font-weight:500;cursor:pointer}.viewer-bottom button:hover{background:#1f1f1f;color:#fff}
 .enhanced-viewer #lightbox-counter{padding:0 8px;margin:0;font-size:13px;font-weight:500;white-space:nowrap;color:#bbb;font-variant-numeric:tabular-nums}
 .enhanced-viewer #lightbox button:focus-visible{outline:2px solid #ddd;outline-offset:3px}
+#lightbox:focus,#video-lightbox:focus{outline:none}
 @media(max-width:767px){
  .viewer-header{min-height:122px;padding:16px;display:block}.viewer-photo-heading{padding-right:52px}.viewer-photo-heading h2{font-size:14px}.viewer-photo-heading p{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .enhanced-viewer #lightbox .lightbox__close{position:absolute;top:12px;right:12px;margin:0}
@@ -319,9 +320,12 @@
 
 /* Secondary photo actions live beside the main controls, outside the filmstrip. */
 .viewer-tools-menu{position:relative;flex-shrink:0;z-index:8}
-.viewer-tools-menu .viewer-tools{position:absolute;top:calc(100% + 10px);right:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(300px,calc(100vw - 32px));max-width:none;padding:12px;box-sizing:border-box;border:1px solid #444;border-radius:8px;background:#161616}
+.viewer-tools-menu .viewer-tools{position:absolute;top:calc(100% + 10px);right:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(300px,calc(100vw - 32px));max-width:none;padding:10px;box-sizing:border-box;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(18,18,18,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .viewer-tools-menu .viewer-tools[hidden]{display:none!important}
-.enhanced-viewer #lightbox .viewer-tools button,.viewer-tools-menu .viewer-tools select{width:100%;font-size:13px;min-height:44px;padding:10px}
+.enhanced-viewer #lightbox .viewer-tools button,.viewer-tools-menu .viewer-tools select{width:100%;font-size:13px;font-weight:500;min-height:40px;padding:8px 12px;border:1px solid rgba(255,255,255,.14);border-radius:6px;background:rgba(255,255,255,.04);color:#eee;box-sizing:border-box;transition:background 140ms ease,border-color 140ms ease}
+.enhanced-viewer #lightbox .viewer-tools button:hover,.viewer-tools-menu .viewer-tools select:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
+.enhanced-viewer #lightbox .viewer-tools [data-action="download"]{grid-column:1/-1}
+.enhanced-viewer #lightbox .viewer-tools [aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
 .viewer-tools-menu .viewer-tools .viewer-share-link{position:static;grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box}
 .viewer-tools-menu .viewer-tools select:focus-visible{outline:2px solid #ddd;outline-offset:3px}
 /* Reclaim the former filmstrip space while keeping the navigation clear. */
