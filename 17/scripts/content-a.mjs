@@ -12,11 +12,6 @@ export const PAGES_A = [
         <div class="wrap">
           <div class="hero-grid">
             <div>
-              <div class="tag-row" style="margin-top:0">
-                <span class="badge badge-accent">Independent Buying Guide</span>
-                <span class="badge">2025 Generation</span>
-                <span class="badge badge-blue">Verified Dec 21, 2026</span>
-              </div>
               <h1>iPhone 17 Pro Max</h1>
               <p class="lead">A thoroughly researched, multi-page buying guide covering Apple’s aluminum-unibody flagship — from A19 Pro benchmarks and triple 48MP cameras to Philippine banking compatibility, Power Mac Center pricing, and whether it still beats paying extra for the iPhone 18 Pro Max.</p>
 
@@ -38,11 +33,11 @@ export const PAGES_A = [
                 <a class="btn btn-secondary" href="/17/comparison">Compare vs 18 Pro Max</a>
               </div>
               <div class="hero-meta-line">
-                <span>Not affiliated with Apple Inc.</span>
+                <span>Independent buying guide · Not affiliated with Apple Inc.</span>
                 <span>·</span>
-                <span>21 cited sources</span>
+                <span>2025 generation</span>
                 <span>·</span>
-                <span>16 independent chapters</span>
+                <span>Verified Dec 21, 2026</span>
               </div>
             </div>
 
@@ -57,7 +52,7 @@ export const PAGES_A = [
           <div class="spec-strip" aria-label="Quick specifications">
             <div class="spec-cell">
               <div class="spec-val">6.9" OLED</div>
-              <div class="spec-label">120Hz ProMotion · 3,000 nits</div>
+              <div class="spec-label">120Hz · 3,000 nits peak</div>
             </div>
             <div class="spec-cell">
               <div class="spec-val">A19 Pro</div>
@@ -65,11 +60,11 @@ export const PAGES_A = [
             </div>
             <div class="spec-cell">
               <div class="spec-val">3 × 48MP</div>
-              <div class="spec-label">Main · Ultra Wide · 4x Tele</div>
+              <div class="spec-label">Main · Ultra Wide · 4x</div>
             </div>
             <div class="spec-cell">
               <div class="spec-val">39 hrs</div>
-              <div class="spec-label">Apple video · ~5,088 mAh</div>
+              <div class="spec-label">Video · ~5,088 mAh</div>
             </div>
             <div class="spec-cell">
               <div class="spec-val">256GB–2TB</div>
@@ -100,7 +95,7 @@ export const PAGES_A = [
               <img src="/17/assets/img/camera-closeup.webp" alt="Close-up of the iPhone 17 Pro Max triple 48MP camera plateau" loading="lazy" data-lightbox />
               <figcaption><strong>Camera plateau.</strong> Full-width aluminum shelf housing three 48MP Fusion sensors.</figcaption>
             </figure>
-            <figure class="figure">
+            <figure class="figure pos-top">
               <img src="/17/assets/img/display-lockscreen.webp" alt="Front display showing 6.9-inch OLED and iOS 26 Liquid Glass lock screen" loading="lazy" data-lightbox />
               <figcaption><strong>Front display.</strong> 6.9-inch LTPO OLED protected by Ceramic Shield 2 with anti-reflective coating.</figcaption>
             </figure>
@@ -112,7 +107,7 @@ export const PAGES_A = [
               <img src="/17/assets/img/sample-low-light.webp" alt="Low-light sample photograph captured on iPhone 17 Pro" loading="lazy" data-lightbox />
               <figcaption><strong>Low-light sample.</strong> Night pipeline balancing highlight control and clean shadows.</figcaption>
             </figure>
-            <figure class="figure">
+            <figure class="figure studio-light">
               <img src="/17/assets/img/case-techwoven.webp" alt="iPhone 17 Pro Max with Apple TechWoven Case" loading="lazy" data-lightbox />
               <figcaption><strong>Case pairing.</strong> Official Apple TechWoven Case protecting the aluminum frame.</figcaption>
             </figure>
@@ -183,7 +178,7 @@ export const PAGES_A = [
               <p>Every chapter is an independently accessible page with inline citations and source verification.</p>
             </div>
           </div>
-          <div class="dir-grid">
+          <div class="dir-grid cols-9">
             <a class="dir-card" href="/17/design"><div><h3 class="dir-card-title">Design and Build</h3><p class="dir-card-desc">Aluminum unibody, vapor chamber, Ceramic Shield 2, buttons, and repairability.</p></div><div class="dir-card-foot"><span>Hardware</span><span>→</span></div></a>
             <a class="dir-card" href="/17/display"><div><h3 class="dir-card-title">Display</h3><p class="dir-card-desc">ProMotion 120Hz, peak vs measured brightness, HDR, and Always-On Display.</p></div><div class="dir-card-foot"><span>Hardware</span><span>→</span></div></a>
             <a class="dir-card" href="/17/performance"><div><h3 class="dir-card-title">Chip and Performance</h3><p class="dir-card-desc">A19 Pro benchmarks, 12GB RAM, and thermal throttling test results.</p></div><div class="dir-card-foot"><span>Hardware</span><span>→</span></div></a>
@@ -308,7 +303,7 @@ export const PAGES_A = [
     body: `
       <h2 id="panel">6.9-inch Super Retina XDR panel</h2>
       <p>The iPhone 17 Pro Max retains Apple’s expansive <strong>6.9-inch LTPO OLED</strong> canvas with ultra-thin symmetrical bezels, 2868 × 1320 resolution (460 ppi), Dynamic Island, Always-On Display, and adaptive <strong>ProMotion 1–120Hz</strong> refresh rates.${cite(2)}</p>
-      <figure class="figure">
+      <figure class="figure pos-top">
         <img src="/17/assets/img/display-lockscreen.webp" alt="iPhone 17 Pro Max 6.9-inch OLED display running iOS 26 Liquid Glass" data-lightbox />
         <figcaption><strong>Official front view.</strong> Uniform razor-thin borders frame the 6.9-inch LTPO OLED panel running iOS 26’s translucent Liquid Glass UI.${cite(1)}</figcaption>
       </figure>
