@@ -3,3 +3,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://jcnino.dev/sitemap.xml
+Sitemap: https://jcnino.dev/17/sitemap.xml
