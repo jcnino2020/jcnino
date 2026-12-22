@@ -35,22 +35,39 @@ function isAllowedOrigin(origin) {
   return localRegex.test(origin) || pagesDevRegex.test(origin) || vercelRegex.test(origin) || githubPagesRegex.test(origin) || customDomainRegex.test(origin);
 }
 
+// Lightweight per-IP sliding-window limiter for warm serverless instances
+const rateBuckets = new Map();
+function checkRateLimit(req, maxPerMin = 60) {
+  const ip = (req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+  const now = Date.now();
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.start > 60000) {
+    if (rateBuckets.size > 5000) rateBuckets.clear();
+    rateBuckets.set(ip, { start: now, count: 1 });
+    return true;
+  }
+  bucket.count += 1;
+  return bucket.count <= maxPerMin;
+}
+function isValidItemId(value) {
+  return typeof value === 'string' && /^[a-zA-Z0-9._-]{1,128}$/.test(value);
+}
+
 export default async function handler(req, res) {
-  // CORS Headers so the script works flawlessly even from different local origins
-  res.setHeader('Access-Control-Allow-Credentials', true);
-  
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   const origin = req.headers.origin;
   if (origin) {
     if (isAllowedOrigin(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
     } else {
       return res.status(403).json({ error: 'Origin not allowed' });
     }
   } else {
-    res.setHeader('Access-Control-Allow-Origin', 'https://jcnino2020.github.io');
+    res.setHeader('Access-Control-Allow-Origin', 'https://www.jcnino.dev');
   }
 
-  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,PATCH,DELETE,POST,PUT');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS,POST');
   res.setHeader(
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
@@ -86,10 +103,13 @@ export default async function handler(req, res) {
     } 
     
     if (req.method === 'POST') {
+      if (!checkRateLimit(req, 60)) {
+        return res.status(429).json({ error: 'Too many requests. Please slow down.' });
+      }
       const { itemId, decrement } = req.body || {};
       
-      if (!itemId) {
-        return res.status(400).json({ error: 'itemId is required' });
+      if (!isValidItemId(itemId)) {
+        return res.status(400).json({ error: 'Valid itemId is required' });
       }
 
       const change = decrement ? -1 : 1;
@@ -128,7 +148,7 @@ export default async function handler(req, res) {
 
     res.status(405).json({ error: 'Method not allowed' });
   } catch (error) {
-    console.error('API Error:', error);
-    res.status(500).json({ error: error.message });
+    console.error('Likes API Error:', error);
+    res.status(500).json({ error: 'Internal server error' });
   }
 }

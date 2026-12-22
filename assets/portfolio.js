@@ -686,22 +686,12 @@ function syncLightbox(direction = null) {
                                 locationNote.after(disclosure);
                             }
                             if (locationName) {
-                                const key = 'photo-place:' + lat.toFixed(5) + ',' + lon.toFixed(5);
-                                let cached;
-                                try { cached = sessionStorage.getItem(key); } catch {}
-                                if (cached) locationName.textContent = cached;
-                                else {
-                                    locationName.textContent = '\u00a0';
-                                    locationName.classList.add('location-loading');
-                                    fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=en', { signal: AbortSignal.timeout(10000) })
-                                        .then(r => { if (!r.ok) throw Error('Location unavailable'); return r.json(); })
-                                        .then(result => {
-                                            const label = compactPhotoPlace(result);
-                                            locationName.textContent = label || 'Photo location';
-                                            if (label) { try { sessionStorage.setItem(key, label); } catch {} }
-                                        }).catch(() => { locationName.textContent = 'Photo location'; })
-                                        .finally(() => locationName.classList.remove('location-loading'));
-                                }
+                                locationName.textContent = '\u00a0';
+                                locationName.classList.add('location-loading');
+                                fetchPhotoAreaLabel(lat, lon)
+                                    .then(label => { locationName.textContent = label || 'Photo location'; })
+                                    .catch(() => { locationName.textContent = 'Photo location'; })
+                                    .finally(() => locationName.classList.remove('location-loading'));
                             }
                             const map = window.L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([lat, lon], 15);
                             window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>' }).addTo(map);
@@ -868,21 +858,34 @@ function updatePhotoLocationSubtitle(subtitle, photo) {
     if (photo.locationVisibility !== 'approximate') {
         lookupPhotoLandmark(lat, lon).then(name => { landmark = name; render(); }).catch(() => {});
     }
-    const key = 'photo-place:' + lat.toFixed(5) + ',' + lon.toFixed(5);
+    subtitle.classList.add('location-loading');
+    subtitle.setAttribute('aria-busy', 'true');
+    fetchPhotoAreaLabel(lat, lon)
+        .then(label => {
+            if (label) area = label;
+            render();
+        }).catch(render);
+}
+
+// Separate from /api/gallery?place=1: BigDataCloud provides the city/province area label,
+// while /api/gallery?place=1 resolves specific named landmarks on the server.
+const photoAreaRequests = new Map();
+function fetchPhotoAreaLabel(lat, lon) {
+    const key = 'photo-place:' + Number(lat).toFixed(5) + ',' + Number(lon).toFixed(5);
     let cached;
     try { cached = sessionStorage.getItem(key); } catch {}
-    if (cached) { area = cached; render(); }
-    else {
-        subtitle.classList.add('location-loading');
-        subtitle.setAttribute('aria-busy', 'true');
-        fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=en', { signal: AbortSignal.timeout(10000) })
-            .then(response => { if (!response.ok) throw Error('Location unavailable'); return response.json(); })
-            .then(result => {
-                const label = compactPhotoPlace(result);
-                if (label) { area = label; try { sessionStorage.setItem(key, label); } catch {} }
-                render();
-            }).catch(render);
-    }
+    if (cached) return Promise.resolve(cached);
+    if (photoAreaRequests.has(key)) return photoAreaRequests.get(key);
+    const request = fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=en', { signal: AbortSignal.timeout(10000) })
+        .then(response => { if (!response.ok) throw Error('Location unavailable'); return response.json(); })
+        .then(result => {
+            const label = compactPhotoPlace(result);
+            if (label) { try { sessionStorage.setItem(key, label); } catch {} }
+            return label;
+        });
+    photoAreaRequests.set(key, request);
+    request.catch(() => photoAreaRequests.delete(key));
+    return request;
 }
 
 // Keep landmark lookup independent of Leaflet and the city/province lookup.
@@ -972,9 +975,13 @@ function attachPhotoDescriptionEditor(root, photo) {
     let token;
     try { token = sessionStorage.getItem('pm_auth'); } catch {}
     if (!token) return;
+    // Client-side expiry check is strictly a UI hint; server verifies signature and expiry on every request.
     try {
-        const payload = JSON.parse(atob(token.split('.')[0].replace(/-/g, '+').replace(/_/g, '/')));
-        if (payload.expiresAt <= Date.now()) return;
+        const rawPart = token.split('.')[0];
+        if (!rawPart) return;
+        const padded = rawPart.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(rawPart.length / 4) * 4, '=');
+        const payload = JSON.parse(atob(padded));
+        if (!Number.isFinite(payload?.expiresAt) || payload.expiresAt <= Date.now()) return;
     } catch { return; }
     const file = photo.media?.file || photo.file || (photo.base ? photo.base + '.webp' : '');
     if (!file) return;
@@ -1577,20 +1584,47 @@ async function loadPortfolioLikes() {
         updateLightboxLikeUI();
         updateVideoLightboxLikeUI();
     } catch (e) {
-        console.warn('MongoDB metrics connection deferred: Running in dynamic mock mode.', e);
+        console.warn('Metrics sync unavailable.', e);
     }
+}
+
+const inFlightLikeRequests = new Set();
+let fallbackVisitorSid = null;
+
+function safeStorageGet(store, key) {
+    try { return store.getItem(key); } catch { return null; }
+}
+function safeStorageSet(store, key, value) {
+    try { store.setItem(key, value); } catch {}
+}
+function safeStorageRemove(store, key) {
+    try { store.removeItem(key); } catch {}
+}
+function generateVisitorSessionId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return 'vs_' + window.crypto.randomUUID();
+    }
+    if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        const bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        return 'vs_' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return 'vs_' + Date.now().toString(36);
 }
 
 // Track unique image/video view per session
 async function trackImageView(itemId) {
     if (!itemId || !isHttpContext()) return;
     const sessionKey = 'viewed_' + itemId;
-    if (sessionStorage.getItem(sessionKey) === 'true') {
+    if (safeStorageGet(sessionStorage, sessionKey) === 'true') {
         return; // Already counted this session
     }
 
+    const hadPrevView = Object.prototype.hasOwnProperty.call(portfolioViews, itemId);
+    const prevCount = portfolioViews[itemId];
+
     // Optimistic cache update
-    sessionStorage.setItem(sessionKey, 'true');
+    safeStorageSet(sessionStorage, sessionKey, 'true');
     portfolioViews[itemId] = (portfolioViews[itemId] || 0) + 1;
 
     try {
@@ -1599,12 +1633,14 @@ async function trackImageView(itemId) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ itemId })
         });
-        if (res.ok) {
-            const data = await res.json();
-            portfolioViews[itemId] = data.count;
-        }
+        if (!res.ok) throw new Error('Views update failed');
+        const data = await res.json();
+        portfolioViews[itemId] = data.count;
     } catch (e) {
-        console.error('MongoDB views sync issue:', e);
+        safeStorageRemove(sessionStorage, sessionKey);
+        if (hadPrevView) portfolioViews[itemId] = prevCount;
+        else delete portfolioViews[itemId];
+        console.error('Metrics sync unavailable.', e);
     }
 }
 
@@ -1621,10 +1657,11 @@ async function initVisitorTracking() {
     }
     if (!isHttpContext()) return;
 
-    let sid = sessionStorage.getItem('vs_sid');
+    let sid = safeStorageGet(sessionStorage, 'vs_sid') || fallbackVisitorSid;
     if (!sid) {
-        sid = 'vs_' + Math.random().toString(36).substring(2, 15) + Date.now().toString(36);
-        sessionStorage.setItem('vs_sid', sid);
+        sid = generateVisitorSessionId();
+        fallbackVisitorSid = sid;
+        safeStorageSet(sessionStorage, 'vs_sid', sid);
     }
 
     const payload = {
@@ -1689,7 +1726,7 @@ function updateLightboxLikeUI() {
     const likes = portfolioLikes[photoId] || 0;
     countSpan.textContent = likes;
 
-    const hasLiked = localStorage.getItem('liked_' + photoId) === 'true';
+    const hasLiked = safeStorageGet(localStorage, 'liked_' + photoId) === 'true';
     if (hasLiked) {
         icon.classList.remove('text-white');
         icon.classList.add('text-red-500', 'fill-current');
@@ -1709,7 +1746,7 @@ function updateVideoLightboxLikeUI() {
     const likes = portfolioLikes[videoId] || 0;
     countSpan.textContent = likes;
 
-    const hasLiked = localStorage.getItem('liked_' + videoId) === 'true';
+    const hasLiked = safeStorageGet(localStorage, 'liked_' + videoId) === 'true';
     if (hasLiked) {
         icon.classList.remove('text-white');
         icon.classList.add('text-red-500', 'fill-current');
@@ -1725,34 +1762,46 @@ async function toggleImageLike() {
     if (!p || !p.base) return;
 
     const photoId = p.base;
-    const hasLiked = localStorage.getItem('liked_' + photoId) === 'true';
+    if (inFlightLikeRequests.has(photoId)) return;
+
+    const storageKey = 'liked_' + photoId;
+    const hasLiked = safeStorageGet(localStorage, storageKey) === 'true';
+    const hadPrevCount = Object.prototype.hasOwnProperty.call(portfolioLikes, photoId);
+    const prevCount = portfolioLikes[photoId];
 
     // Fast Optimistic UI render
     if (hasLiked) {
-        localStorage.removeItem('liked_' + photoId);
+        safeStorageRemove(localStorage, storageKey);
         portfolioLikes[photoId] = Math.max(0, (portfolioLikes[photoId] || 1) - 1);
     } else {
-        localStorage.setItem('liked_' + photoId, 'true');
+        safeStorageSet(localStorage, storageKey, 'true');
         portfolioLikes[photoId] = (portfolioLikes[photoId] || 0) + 1;
     }
     updateLightboxLikeUI();
-
-    // Perform real database request in background
     window.dispatchEvent(new Event('photo-likes-changed'));
+
     if (!isHttpContext()) return;
+    inFlightLikeRequests.add(photoId);
     try {
         const res = await fetch(LIKES_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ itemId: photoId, decrement: hasLiked })
         });
-        if (res.ok) {
-            const data = await res.json();
-            portfolioLikes[photoId] = data.count;
-            updateLightboxLikeUI();
-        }
+        if (!res.ok) throw new Error('Like sync failed');
+        const data = await res.json();
+        portfolioLikes[photoId] = data.count;
+        updateLightboxLikeUI();
     } catch (e) {
-        console.error('MongoDB sync issue:', e);
+        if (hasLiked) safeStorageSet(localStorage, storageKey, 'true');
+        else safeStorageRemove(localStorage, storageKey);
+        if (hadPrevCount) portfolioLikes[photoId] = prevCount;
+        else delete portfolioLikes[photoId];
+        updateLightboxLikeUI();
+        window.dispatchEvent(new Event('photo-likes-changed'));
+        console.error('Metrics sync unavailable.', e);
+    } finally {
+        inFlightLikeRequests.delete(photoId);
     }
 }
 
@@ -1761,33 +1810,44 @@ async function toggleVideoLike() {
     if (!window.activeVideoId) return;
 
     const videoId = window.activeVideoId;
-    const hasLiked = localStorage.getItem('liked_' + videoId) === 'true';
+    if (inFlightLikeRequests.has(videoId)) return;
+
+    const storageKey = 'liked_' + videoId;
+    const hasLiked = safeStorageGet(localStorage, storageKey) === 'true';
+    const hadPrevCount = Object.prototype.hasOwnProperty.call(portfolioLikes, videoId);
+    const prevCount = portfolioLikes[videoId];
 
     // Fast Optimistic UI render
     if (hasLiked) {
-        localStorage.removeItem('liked_' + videoId);
+        safeStorageRemove(localStorage, storageKey);
         portfolioLikes[videoId] = Math.max(0, (portfolioLikes[videoId] || 1) - 1);
     } else {
-        localStorage.setItem('liked_' + videoId, 'true');
+        safeStorageSet(localStorage, storageKey, 'true');
         portfolioLikes[videoId] = (portfolioLikes[videoId] || 0) + 1;
     }
     updateVideoLightboxLikeUI();
 
-    // Perform real database request in background
     if (!isHttpContext()) return;
+    inFlightLikeRequests.add(videoId);
     try {
         const res = await fetch(LIKES_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ itemId: videoId, decrement: hasLiked })
         });
-        if (res.ok) {
-            const data = await res.json();
-            portfolioLikes[videoId] = data.count;
-            updateVideoLightboxLikeUI();
-        }
+        if (!res.ok) throw new Error('Like sync failed');
+        const data = await res.json();
+        portfolioLikes[videoId] = data.count;
+        updateVideoLightboxLikeUI();
     } catch (e) {
-        console.error('MongoDB sync issue:', e);
+        if (hasLiked) safeStorageSet(localStorage, storageKey, 'true');
+        else safeStorageRemove(localStorage, storageKey);
+        if (hadPrevCount) portfolioLikes[videoId] = prevCount;
+        else delete portfolioLikes[videoId];
+        updateVideoLightboxLikeUI();
+        console.error('Metrics sync unavailable.', e);
+    } finally {
+        inFlightLikeRequests.delete(videoId);
     }
 }
 
@@ -1918,29 +1978,77 @@ function applyGlobalSettings() {
 
     // 1. Maintenance Mode
     if (settings.app && settings.app.maintenanceMode) {
-        // Prevent layout flash and show beautiful full-screen overlay
+        // Prevent layout flash and show full-screen overlay without HTML interpolation
         const maintenanceOverlay = document.createElement('div');
         maintenanceOverlay.id = 'maintenance-overlay';
         maintenanceOverlay.className = 'fixed inset-0 z-[99999] bg-black/95 backdrop-blur-2xl flex items-center justify-center p-6 text-center select-none';
-        maintenanceOverlay.innerHTML = `
-            <div class="max-w-md p-10 rounded-2xl border border-white/10 bg-white/[0.01] shadow-2xl flex flex-col items-center space-y-6">
-                <div class="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center bg-white/5 text-white font-bold text-lg animate-pulse">
-                    JN
-                </div>
-                <div>
-                    <h2 class="text-2xl font-bold tracking-tight text-white">Undergoing Maintenance</h2>
-                    <p class="text-sm text-text-muted mt-2">JC is currently updating and expanding his galleries. Please come back shortly!</p>
-                </div>
-                <div class="h-[1px] bg-white/10 w-full"></div>
-                <div class="flex gap-4">
-                    <a href="${settings.socials.facebook}" target="_blank" class="text-xs font-bold text-white hover:underline">Facebook</a>
-                    <span class="text-white/20">•</span>
-                    <a href="${settings.socials.instagram}" target="_blank" class="text-xs font-bold text-white hover:underline">Instagram</a>
-                    <span class="text-white/20">•</span>
-                    <a href="mailto:${settings.socials.email}" class="text-xs font-bold text-white hover:underline">Email</a>
-                </div>
-            </div>
-        `;
+
+        const card = document.createElement('div');
+        card.className = 'max-w-md p-10 rounded-2xl border border-white/10 bg-white/[0.01] shadow-2xl flex flex-col items-center space-y-6';
+
+        const monogram = document.createElement('div');
+        monogram.className = 'w-16 h-16 rounded-full border border-white/20 flex items-center justify-center bg-white/5 text-white font-bold text-lg animate-pulse';
+        monogram.textContent = 'JN';
+
+        const copy = document.createElement('div');
+        const heading = document.createElement('h2');
+        heading.className = 'text-2xl font-bold tracking-tight text-white';
+        heading.textContent = 'Undergoing Maintenance';
+        const message = document.createElement('p');
+        message.className = 'text-sm text-text-muted mt-2';
+        message.textContent = 'JC is currently updating and expanding his galleries. Please come back shortly!';
+        copy.append(heading, message);
+
+        const safeHttpUrl = (value) => {
+            if (typeof value !== 'string') return '';
+            try {
+                const parsed = new URL(value);
+                return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
+            } catch {
+                return '';
+            }
+        };
+        const safeEmail = (value) => {
+            if (typeof value !== 'string') return '';
+            const trimmed = value.trim();
+            return /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(trimmed) ? trimmed : '';
+        };
+
+        const socialLinks = [];
+        const fbUrl = safeHttpUrl(settings.socials?.facebook);
+        if (fbUrl) socialLinks.push({ label: 'Facebook', href: fbUrl, external: true });
+        const igUrl = safeHttpUrl(settings.socials?.instagram);
+        if (igUrl) socialLinks.push({ label: 'Instagram', href: igUrl, external: true });
+        const emailAddr = safeEmail(settings.socials?.email);
+        if (emailAddr) socialLinks.push({ label: 'Email', href: 'mailto:' + emailAddr, external: false });
+
+        card.append(monogram, copy);
+        if (socialLinks.length) {
+            const divider = document.createElement('div');
+            divider.className = 'h-[1px] bg-white/10 w-full';
+            const linksRow = document.createElement('div');
+            linksRow.className = 'flex gap-4';
+            socialLinks.forEach((item, idx) => {
+                if (idx > 0) {
+                    const sep = document.createElement('span');
+                    sep.className = 'text-white/20';
+                    sep.textContent = '•';
+                    linksRow.appendChild(sep);
+                }
+                const a = document.createElement('a');
+                a.href = item.href;
+                a.className = 'text-xs font-bold text-white hover:underline';
+                a.textContent = item.label;
+                if (item.external) {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
+                linksRow.appendChild(a);
+            });
+            card.append(divider, linksRow);
+        }
+
+        maintenanceOverlay.appendChild(card);
         document.body.appendChild(maintenanceOverlay);
         document.body.style.overflow = 'hidden';
         return; // Halt other dynamics since site is in maintenance
@@ -2021,7 +2129,7 @@ function applyGlobalSettings() {
             styleEl.id = 'dynamic-accent-style';
             document.head.appendChild(styleEl);
         }
-        styleEl.innerHTML = customCss;
+        styleEl.textContent = customCss;
     }
 
     // 4. Dynamic About Profile Bio & Camera Kit

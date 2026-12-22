@@ -28,7 +28,10 @@ export function createGalleryHandler(getCollection = galleryCollection) {
         }
         const saved = await collection.findOne({ _id: 'live' });
         if (script) {
-          const data = JSON.stringify(authenticated(req) ? saved?.data || null : publicGallery(saved?.data || null)).replaceAll('<', '\\u003c');
+          const data = JSON.stringify(authenticated(req) ? saved?.data || null : publicGallery(saved?.data || null))
+            .replaceAll('<', '\\u003c')
+            .replaceAll('\u2028', '\\u2028')
+            .replaceAll('\u2029', '\\u2029');
           return res.status(200).send(`${saved ? `window.galleryData = ${data};` : ''}\nwindow.galleryRevision = ${JSON.stringify(saved?.revision || null)};\nwindow.galleryLiveAvailable = true;`);
         }
         return res.status(200).json({ data: authenticated(req) ? saved?.data || null : publicGallery(saved?.data || null), revision: saved?.revision || null });

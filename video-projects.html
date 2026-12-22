@@ -14,20 +14,20 @@
   
   <!-- SEO & Metadata -->
   <meta name="description" content="Cinematic storytelling and short-form video edits. Reels, films, and B-roll sequences edited in Final Cut Pro. By JC Niñonuevo.">
-  <link rel="canonical" href="https://jcnino.dev/video-projects">
+  <link rel="canonical" href="https://www.jcnino.dev/video-projects">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jcnino.dev/video-projects">
+  <meta property="og:url" content="https://www.jcnino.dev/video-projects">
   <meta property="og:title" content="Video Projects - JC Niñonuevo">
   <meta property="og:description" content="Cinematic storytelling and short-form video edits. Reels, films, and B-roll sequences.">
-  <meta property="og:image" content="https://jcnino.dev/images/VP.jpg">
+  <meta property="og:image" content="https://www.jcnino.dev/images/VP.jpg">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Video Projects - JC Niñonuevo">
   <meta name="twitter:description" content="Cinematic storytelling and short-form video edits.">
-  <meta name="twitter:image" content="https://jcnino.dev/images/VP.jpg">
+  <meta name="twitter:image" content="https://www.jcnino.dev/images/VP.jpg">
 
   <!-- Preload Critical Bold Font -->
   <link rel="preload" href="assets/fonts/HelveticaNeue-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -247,8 +247,8 @@
 
 
 <!-- GSAP + ScrollTrigger -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 
 <script>
   function initVideoAnimations() {
@@ -385,7 +385,10 @@
 <script>
   // Vercel Analytics: only load on Vercel-hosted pages (keeps local viewing console-clean)
   if (location.protocol === 'https:' && location.hostname.endsWith('vercel.app')) {
-    document.write('<script defer src="/_vercel/insights/script.js"><\/script>');
+    const vaScript = document.createElement('script');
+    vaScript.defer = true;
+    vaScript.src = '/_vercel/insights/script.js';
+    document.head.appendChild(vaScript);
   }
 </script>
 

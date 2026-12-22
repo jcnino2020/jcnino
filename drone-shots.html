@@ -14,20 +14,20 @@
   
   <!-- SEO & Metadata -->
   <meta name="description" content="Aerial perspectives. Landscapes, campuses, and skylines seen from above. Photography by JC Niñonuevo.">
-  <link rel="canonical" href="https://jcnino.dev/drone-shots">
+  <link rel="canonical" href="https://www.jcnino.dev/drone-shots">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://jcnino.dev/drone-shots">
+  <meta property="og:url" content="https://www.jcnino.dev/drone-shots">
   <meta property="og:title" content="Drone Shots - JC Niñonuevo">
   <meta property="og:description" content="Aerial perspectives. Landscapes, campuses, and skylines seen from above.">
-  <meta property="og:image" content="https://jcnino.dev/images/Drone%20Shots/Drone-006.JPG">
+  <meta property="og:image" content="https://www.jcnino.dev/images/Drone%20Shots/Drone-006.JPG">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Drone Shots - JC Niñonuevo">
   <meta name="twitter:description" content="Aerial perspectives. Landscapes, campuses, and skylines seen from above.">
-  <meta name="twitter:image" content="https://jcnino.dev/images/Drone%20Shots/Drone-006.JPG">
+  <meta name="twitter:image" content="https://www.jcnino.dev/images/Drone%20Shots/Drone-006.JPG">
 
   <!-- Preload Critical Bold Font -->
   <link rel="preload" href="assets/fonts/HelveticaNeue-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -241,8 +241,8 @@
 
 
 <!-- GSAP + ScrollTrigger -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" integrity="sha384-HOvlOYPIs/zjoIkWUGXkVmXsjr8GuZLV+Q+rcPwmJOVZVpvTSXQChiN4t9Euv9Vc" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" integrity="sha384-P8VzCVnT9NBUkMrpcIZrJbA7EBjJvh/fJS6PmP+4nLIM284DtsImIv8D0fFjIkeh" crossorigin="anonymous"></script>
 
 <script>
   function initDroneAnimations() {
@@ -323,11 +323,14 @@
 <script>
   // Vercel Analytics: only load on Vercel-hosted pages (keeps local viewing console-clean)
   if (location.protocol === 'https:' && location.hostname.endsWith('vercel.app')) {
-    document.write('<script defer src="/_vercel/insights/script.js"><\/script>');
+    const vaScript = document.createElement('script');
+    vaScript.defer = true;
+    vaScript.src = '/_vercel/insights/script.js';
+    document.head.appendChild(vaScript);
   }
 </script>
 
 <script src="assets/gallery-explore-model.js?v=1"></script>
-<script src="assets/gallery-explore.js?v=pill-bar-20261205" defer></script>
+<script src="assets/gallery-explore.js?v=audit-fix-20261222" defer></script>
 </body>
 </html>

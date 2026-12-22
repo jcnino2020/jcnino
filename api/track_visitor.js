@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 let cachedClient = null;
 let cachedDb = null;
 
@@ -110,17 +111,28 @@ export function parseUserAgentInfo(ua) {
 // In-memory fallback for local sandboxed development
 export const localVisitorLogs = [];
 
+function safeString(value, maxLen = 256, fallback = '') {
+  return typeof value === 'string' ? value.slice(0, maxLen) : fallback;
+}
+function isPublicIpLiteral(value) {
+  return typeof value === 'string' && /^[0-9a-fA-F.:]{3,45}$/.test(value) && value !== '127.0.0.1';
+}
+
 export default async function handler(req, res) {
-  // CORS Headers
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   const origin = req.headers.origin;
-  if (origin && isAllowedOrigin(origin)) {
-    res.setHeader('Access-Control-Allow-Origin', origin);
+  if (origin) {
+    if (isAllowedOrigin(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+    } else {
+      return res.status(403).json({ error: 'Origin not allowed' });
+    }
   } else {
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Access-Control-Allow-Origin', 'https://www.jcnino.dev');
   }
 
-  res.setHeader('Access-Control-Allow-Methods', 'POST,GET,OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'POST,OPTIONS');
   res.setHeader(
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization'
@@ -136,8 +148,8 @@ export default async function handler(req, res) {
 
   try {
     const rawInput = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const ua = req.headers['user-agent'] || '';
-    const referrer = rawInput.referrer || req.headers['referer'] || 'Direct / Bookmark';
+    const ua = safeString(req.headers['user-agent'], 512, '');
+    const referrer = safeString(rawInput.referrer, 512, '') || safeString(req.headers['referer'], 512, 'Direct / Bookmark');
 
     // Extract IP address from headers or connection
     const forwarded = req.headers['x-forwarded-for'];
@@ -150,21 +162,21 @@ export default async function handler(req, res) {
 
     const uaInfo = parseUserAgentInfo(ua);
 
-    let country = rawInput.country || req.headers['x-vercel-ip-country'] || 'Local Network';
-    let countryCode = rawInput.country_code || req.headers['x-vercel-ip-country'] || 'LOCAL';
-    let region = rawInput.region || req.headers['x-vercel-ip-country-region'] || 'Localhost';
-    let city = rawInput.city || req.headers['x-vercel-ip-city'] || 'Local Host';
+    let country = safeString(rawInput.country, 100, '') || safeString(req.headers['x-vercel-ip-country'], 100, 'Local Network');
+    let countryCode = safeString(rawInput.country_code, 16, '') || safeString(req.headers['x-vercel-ip-country'], 16, 'LOCAL');
+    let region = safeString(rawInput.region, 100, '') || safeString(req.headers['x-vercel-ip-country-region'], 100, 'Localhost');
+    let city = safeString(rawInput.city, 100, '') || safeString(req.headers['x-vercel-ip-city'], 100, 'Local Host');
     if (city && city !== 'Local Host') {
       try { city = decodeURIComponent(city); } catch (e) {}
     }
-    let isp = rawInput.isp || (ip === '127.0.0.1' ? 'Internal Development Environment' : '');
+    let isp = safeString(rawInput.isp, 160, '') || (ip === '127.0.0.1' ? 'Internal Development Environment' : '');
 
     // Server-side lookup for public IPs if ISP or country is unknown
-    if (ip !== '127.0.0.1' && (!isp || isp === 'Internal Development Environment' || country === 'Local Network')) {
+    if (isPublicIpLiteral(ip) && (!isp || isp === 'Internal Development Environment' || country === 'Local Network')) {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 1800);
-        const geoRes = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,countryCode,regionName,city,isp`, { signal: controller.signal });
+        const geoRes = await fetch(`http://ip-api.com/json/${encodeURIComponent(ip)}?fields=status,country,countryCode,regionName,city,isp`, { signal: controller.signal });
         clearTimeout(timeoutId);
         if (geoRes.ok) {
           const data = await geoRes.json();
@@ -183,16 +195,16 @@ export default async function handler(req, res) {
       isp = ip === '127.0.0.1' ? 'Internal Development Environment' : 'Internet Service Provider';
     }
 
-    let pageUrl = rawInput.page_url || '/';
+    let pageUrl = safeString(rawInput.page_url, 512, '/');
 
     // Do not track admin pages or admin subpages
     if (pageUrl.toLowerCase().startsWith('/admin') || pageUrl.toLowerCase().startsWith('/api/admin')) {
       return res.status(200).json({ success: true, message: 'Admin view ignored' });
     }
 
-    const pageTitle = rawInput.page_title || 'JC Niñonuevo Portfolio';
-    const sessionId = rawInput.session_id || ('vs_' + Math.random().toString(36).substring(2, 15));
-    const screenResolution = rawInput.screen_resolution || '';
+    const pageTitle = safeString(rawInput.page_title, 200, 'JC Niñonuevo Portfolio');
+    const sessionId = safeString(rawInput.session_id, 128, '') || ('vs_' + randomUUID());
+    const screenResolution = safeString(rawInput.screen_resolution, 40, '');
 
     const logRecord = {
       sessionId,
@@ -237,6 +249,6 @@ export default async function handler(req, res) {
     });
   } catch (error) {
     console.error('Track Visitor API Error:', error);
-    return res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: 'Internal server error' });
   }
 }
