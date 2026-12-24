@@ -678,12 +678,10 @@ function syncLightbox(direction = null) {
                             const locationNote = el.closest('.photo-location')?.querySelector('small');
                             if (locationNote) {
                                 // Preserve the source and privacy label supplied by photoLocationDetails.
-                                const disclosure = document.createElement('details');
-                                disclosure.className = 'photo-coordinate-disclosure';
-                                const summary = document.createElement('summary');
-                                summary.textContent = 'Show coordinates';
-                                disclosure.append(summary, document.createTextNode(lat.toFixed(6) + ', ' + lon.toFixed(6)));
-                                locationNote.after(disclosure);
+                                const coords = document.createElement('p');
+                                coords.className = 'photo-coordinate-text';
+                                coords.textContent = lat.toFixed(6) + ', ' + lon.toFixed(6);
+                                locationNote.after(coords);
                             }
                             if (locationName) {
                                 locationName.textContent = '\u00a0';
