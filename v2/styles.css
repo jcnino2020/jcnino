@@ -49,6 +49,7 @@
   --accent: #d89a4b;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --wrap-max: 1440px;
+  --wrap-content: 1200px;
   --header-h: 72px;
 }
 
@@ -1427,6 +1428,12 @@ button {
   color: var(--ink-muted);
 }
 
+.about-grid,
+.contact-inner,
+.enquiry-grid {
+  max-width: var(--wrap-content);
+}
+
 /* ── Responsive ── */
 @media (max-width: 1024px) {
   .index-grid,
@@ -1455,7 +1462,7 @@ button {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .primary-nav,
   .header-right .btn-primary {
     display: none;
@@ -1497,6 +1504,29 @@ button {
   .plate-hover {
     opacity: 1;
     transform: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .wrap {
+    padding-inline: 18px;
+  }
+
+  .hero-title {
+    font-size: clamp(44px, 13vw, 56px);
+  }
+
+  .hero-actions,
+  .contact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost,
+  .contact-actions .btn-primary,
+  .contact-actions .btn-ghost {
+    width: 100%;
   }
 }
 
