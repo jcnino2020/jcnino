@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-type="service" data-site-kind="other">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090909" />
+  <title>Screening Room - JC Niñonuevo (V2 Local)</title>
+  <meta name="description" content="Travel films, campus montages, event edits, and aerial reels edited in Final Cut Pro." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand" aria-label="JC Niñonuevo home">
+        <img src="assets/logo.png" alt="JC Niñonuevo" class="brand-logo" />
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="drone.html">Drone</a>
+        <a href="framed.html">Framed</a>
+        <a href="events.html">Events</a>
+        <a href="films.html" class="sub-nav-active">Films</a>
+      </nav>
+      <div class="header-right">
+        <a href="contact.html" class="btn-primary btn-sm">Contact</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="drone.html">Drone Aerials</a>
+      <a href="framed.html">Framed Moments</a>
+      <a href="events.html">School Events</a>
+      <a href="films.html">Films</a>
+      <a href="contact.html" class="mobile-cta">Contact</a>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <div>
+          <h1 class="page-title">Screening Room</h1>
+          <p class="page-lead">Twelve short-form edits, campus reels, and aerial travel films cut and graded in Final Cut Pro.</p>
+        </div>
+        <div class="page-meta-row">
+          <span class="page-count tabular">12 Films</span>
+          <a href="index.html" class="text-link"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg> Overview</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-films">
+      <div class="wrap">
+        <div class="films-group">
+          <h2 class="films-group-title">Reels, Campus &amp; Travel Edits</h2>
+          <div class="film-grid" id="films-featured"></div>
+        </div>
+        <div class="films-group">
+          <h2 class="films-group-title">Negros Occidental Aerial Series</h2>
+          <div class="film-grid" id="films-aerial"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-copy">&copy; 2026 JC Niñonuevo &middot; Bacolod City</p>
+      <div class="footer-links">
+        <a href="index.html">V2 Home</a>
+        <a href="#main">Top <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="video-backdrop" data-close-video></div>
+    <div class="video-shell">
+      <div class="video-bar">
+        <h3 id="video-modal-title">Film</h3>
+        <button type="button" class="lb-btn lb-close" data-close-video aria-label="Close video">&times;</button>
+      </div>
+      <div class="video-embed" id="video-embed"></div>
+    </div>
+  </div>
+
+  <script src="assets/gallery-data.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="gallery-pages.js" defer></script>
+</body>
+</html>

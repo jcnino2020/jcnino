@@ -1,0 +1,674 @@
+/**
+ * JC Niñonuevo Portfolio
+ * Gallery & Video Database
+ * Centralized file for easy photo/video management
+ */
+window.galleryData = {
+  highlights: [
+    {
+      file: "GH-01.jpg",
+      alt: "Aerial view of Lakawon Island resort with a long wooden pier extending into turquoise sea.",
+      desc: "Aerial View of Lakawon Island • Cadiz City, Negros Occidental"
+    },
+    {
+      file: "GH-02.jpg",
+      alt: "Black and white photo of the St. John Baptist de La Salle statue on campus.",
+      desc: "St. La Salle Statue • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-03.1.jpg",
+      alt: "Detailed close-up shot of a total lunar eclipse against the black night sky.",
+      desc: "Total Lunar Eclipse • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-03.jpg",
+      alt: "Two white geese swimming gracefully across green lagoon waters.",
+      desc: "Geese Swimming at Bantug Lake Ranch • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-04.jpg",
+      alt: "Silhouettes of Paraw sailboats sailing during a vibrant orange sunset.",
+      desc: "Paraw Sailboats at Sunset • Boracay Island, Aklan"
+    },
+    {
+      file: "GH-05.jpg",
+      alt: "Aerial drone view of the University of St. La Salle campus and athletic grounds.",
+      desc: "USLS Campus Aerial View • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-06.jpg",
+      alt: "Silhouettes of people gathered on an elevated viewing deck over cyan-tinted waters.",
+      desc: "Coastal Promenade Silhouettes at TOPS • Cebu City, Cebu"
+    },
+    {
+      file: "GH-07.jpg",
+      alt: "Dancers in energetic yellow and orange costumes performing inside the USLS Coliseum.",
+      desc: "YAL-CBA Cheerdance Performance 2026 • USLS Coliseum, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-08.jpg",
+      alt: "Vivid red sunset over the ocean horizon with sun reflection on calm water.",
+      desc: "Crimson Sunset over the Sea • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-09.jpg",
+      alt: "Stage production cast in retro costumes performing on an arena floor stage.",
+      desc: "CAS Musical Performance • USLS Coliseum, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-10.jpg",
+      alt: "Three female vocalists in vibrant dresses performing live on stage with a band.",
+      desc: "L-Week Vocalist Concert • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-11.jpg",
+      alt: "Overhead aerial view of swimmers competing in a turquoise swimming pool.",
+      desc: "Top-Down View of Swimming Pool • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-12.jpg",
+      alt: "Panoramic night cityscape showing illuminated modern high-rise towers.",
+      desc: "Metropolitan Skyline at Night • Metro Manila"
+    },
+    {
+      file: "GH-13.jpg",
+      alt: "Low-angle shot looking up between glass skyscrapers with an airplane flying overhead.",
+      desc: "Airplane Flying over New IS Building • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-14.jpg",
+      alt: "Aerial bird's-eye view of natural swimming pools framed by dense forest trees.",
+      desc: "Forest Pools • Bocal-Bocal Spring Resort, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-15.jpg",
+      alt: "Front elevation of the main administration building at University of St. La Salle.",
+      desc: "USLS Main Building Facade • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-16.jpg",
+      alt: "Close-up of a live singer under dramatic yellow stage backlighting.",
+      desc: "Cup of Joe Vocalist Spotlight • USLS Coliseum, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-17.jpg",
+      alt: "Chinatown architectural arcade decorated with traditional red hanging lanterns.",
+      desc: "Lucky Chinatown Walkway • Binondo, Manila"
+    },
+    {
+      file: "GH-18.jpg",
+      alt: "Cheerdancers in blindfolds executing a stunt routine in front of spectators.",
+      desc: "Cheerdance Competition • USLS Coliseum, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-19.jpg",
+      alt: "Top-down aerial view of students forming the number 100 in a campus courtyard.",
+      desc: "Human '100' Formation • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-20.jpg",
+      alt: "Glowing full moon partially covered by clouds framed by dark tree branches.",
+      desc: "Full Moon Through Forest Canopy • Don Salvador Benedicto, Negros Occidental"
+    },
+    {
+      file: "GH-21.jpg",
+      alt: "Crowded street festival at night under strands of festive orange pennants.",
+      desc: "MassKara Night • Lacson Street, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-22.jpg",
+      alt: "Abstract architectural detail of green and white vertical louvers.",
+      desc: "New IS Building Architectural Detail • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-24.jpg",
+      alt: "Long exposure showing light trails of a vehicle crossing an elevated bridge at night.",
+      desc: "Night Light Trails • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-26.jpg",
+      alt: "Aerial view of terraced agricultural fields and a river winding through green hills.",
+      desc: "Mountain Rice Terraces • Don Salvador Benedicto, Negros Occidental"
+    },
+    {
+      file: "GH-27.jpg",
+      alt: "Performer in golden costume playing a pink violin during a festival street dance.",
+      desc: "Cheerdance Competition • USLS Coliseum, Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-28.jpg",
+      alt: "Freshwater waterfall cascading down dark rocks into a mountain pool.",
+      desc: "Cascading Waterfall • Gawahon Eco Park, Victorias City, Negros Occidental"
+    },
+    {
+      file: "GH-29.jpg",
+      alt: "Top-down view of the public plaza gazebo on a checkered paved square.",
+      desc: "Bacolod Plaza Bandstand • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-30.jpg",
+      alt: "Macro high-speed photography of a single water droplet falling into water.",
+      desc: "Water Drop Splash Macro • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-31.jpg",
+      alt: "High-angle night shot of glowing Bacolod city streets surrounding the plaza.",
+      desc: "Capitol Lagoon Nightscape • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-32.jpg",
+      alt: "Modern building facade with angled louvers and a distant airplane against blue sky.",
+      desc: "Airplane over New IS Building • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-33.jpg",
+      alt: "Symmetrical front view of the neoclassical Bacolod City Government Center.",
+      desc: "Bacolod City Government Center Facade • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-34.jpg",
+      alt: "Aerial shot of a sandy spit with thatched cottages surrounded by turquoise sea.",
+      desc: "Lakawon Island Sandbar • Cadiz City, Negros Occidental"
+    },
+    {
+      file: "GH-35.jpg",
+      alt: "Night long exposure capturing white vehicle light trails along downtown streets.",
+      desc: "BS Aquino Drive Light Trails • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-36.jpg",
+      alt: "Vertical carnival drop tower illuminated in red and orange against dark sky.",
+      desc: "Magikland Drop Tower Ride • Silay City, Negros Occidental"
+    },
+    {
+      file: "GH-37.jpg",
+      alt: "Directly overhead aerial view of a green soccer pitch inside a blue running track.",
+      desc: "Panaad Oval & Soccer Field • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-38.jpg",
+      alt: "Suspension bridge over the sea at dusk under a cloud-filled sky.",
+      desc: "Akashi Kaikyō Suspension Bridge • Kobe, Japan"
+    },
+    {
+      file: "GN-39.jpg",
+      alt: "Basketball player taking a shot over defenders during an indoor university game.",
+      desc: "College Basketball Game Action • University of St. La Salle • Bacolod City • Negros Occidental"
+    },
+    {
+      file: "GH-40.jpg",
+      alt: "Night festival stage set up in front of the illuminated Bacolod City Government Center.",
+      desc: "MassKara Stage at Government Center • Bacolod City, Negros Occidental"
+    }
+  ],
+  drone: [
+    {
+      file: "Drone-001.JPG",
+      alt: "Aerial view of coastal highway and beach in Sipalay",
+      desc: "Coastal Highway and Beach Coastline • Nabas, Aklan"
+    },
+    {
+      file: "Drone-002.JPG",
+      alt: "Aerial view of university track oval and grounds",
+      desc: "Aerial View of USLS Campus • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "Drone-003.JPG",
+      alt: "Aerial view of Silay town plaza and dome cathedral",
+      desc: "Aerial View of Silay Public Plaza • Silay City, Negros Occidental"
+    },
+    {
+      file: "Drone-004.JPG",
+      alt: "Aerial view of Lakawon Island shore",
+      desc: "Tropical Beach Shoreline at Lakawon Island • Cadiz City, Negros Occidental"
+    },
+    {
+      file: "Drone-005.JPG",
+      alt: "Nighttime view of rooftop swimming pool",
+      desc: "Rooftop Swimming Pool at L'Fisher Hotel • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "Drone-006.JPG",
+      alt: "Top-down view of wooden outrigger boat on sea",
+      desc: "Overhead View of Wooden Outrigger Boat • Roxas City, Capiz"
+    },
+    {
+      file: "Drone-007.JPG",
+      alt: "Aerial view of city river and surrounding buildings",
+      desc: "Aerial View of Urban River Channel • Roxas City, Capiz"
+    },
+    {
+      file: "Drone-008.JPG",
+      alt: "Aerial view of Provincial Capitol and Lagoon park",
+      desc: "Capitol Park and Lagoon Aerial View • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "Drone-009.JPG",
+      alt: "Tropical forest canopy with mountain background",
+      desc: "Tropical Forest Canopy and Mountain Ridge • Murcia, Negros Occidental"
+    },
+    {
+      file: "Drone-010.JPG",
+      alt: "Top-down view of boats docked at pier",
+      desc: "Aerial View of Boats Docked at Pier • San Carlos City, Negros Occidental"
+    },
+    {
+      file: "Drone-012.JPG",
+      alt: "Sunset over agricultural fields and distant hills",
+      desc: "Sunset View Over Agricultural Fields • Silay City, Negros Occidental"
+    },
+    {
+      file: "TR-19.JPG",
+      alt: "Aerial view of school campus gymnasium and trees",
+      desc: "Aerial View of USLS Campus • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "GH-23.JPG",
+      alt: "Overhead view of winding mountain highway",
+      desc: "Winding Mountain Highway Overhead View • Don Salvador Benedicto, Negros Occidental"
+    }
+  ],
+  framed: [
+    {
+      file: "FM-01.JPG",
+      alt: "Kinkaku-ji Golden Temple in Kyoto",
+      desc: "Kinkaku-ji Golden Temple • Kyoto, Japan"
+    },
+    {
+      file: "FM-02.JPG",
+      alt: "Lush green mountain valley landscape",
+      desc: "Mountain Valley and Green Hills • Don Salvador Benedicto, Negros Occidental"
+    },
+    {
+      file: "FM-03.JPG",
+      alt: "UNIQLO store exterior architecture",
+      desc: "UNIQLO Storefront Architecture • Davao City, Davao del Sur"
+    },
+    {
+      file: "FM-04.JPG",
+      alt: "Paved coastal promenade with red railing",
+      desc: "Coastal Esplanade and Promenade • Bago City, Negros Occidental"
+    },
+    {
+      file: "FM-05.JPG",
+      alt: "Illuminated park plaza and arch at night",
+      desc: "Magikland at Night • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-06.JPG",
+      alt: "Wooden boardwalk path through mangrove forest",
+      desc: "Tomongtong Mangrove Eco-Trail Walkway • Enrique B. Magalona, Negros Occidental"
+    },
+    {
+      file: "FM-07.JPG",
+      alt: "San Diego Pro-Cathedral exterior",
+      desc: "San Diego Pro-Cathedral • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-09.JPG",
+      alt: "High angle city skyscraper at night with light trails",
+      desc: "High-Angle Skyscraper and City Light Trails • Tokyo, Japan"
+    },
+    {
+      file: "FM-10.JPG",
+      alt: "Filipino breakfast food spread flatlay",
+      desc: "Filipino Breakfast Table Spread • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-11.JPG",
+      alt: "Illuminated tree-lined park path at dusk",
+      desc: "USLS Handumanan Park • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-12.JPG",
+      alt: "MassKara festival costumes display in mall",
+      desc: "MassKara Festival Costumes Display at SM • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-13.JPG",
+      alt: "Curved rainbow wire mesh sculpture against sky",
+      desc: "Rainbow Wire Mesh at Garden of Eden • Davao City, Davao del Sur"
+    },
+    {
+      file: "FM-14.JPG",
+      alt: "City street traffic near IKEA building",
+      desc: "Urban Street Traffic and IKEA Building • Pasay City, Metro Manila"
+    },
+    {
+      file: "FM-15.JPG",
+      alt: "Long exposure water flow over river rocks",
+      desc: "Long Exposure Forest Stream • Murcia, Negros Occidental"
+    },
+    {
+      file: "FM-16.JPG",
+      alt: "Macro photo of water drop rebound splash",
+      desc: "Macro Water Droplet Splash Rebound • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-17.JPG",
+      alt: "Sunlit eucalyptus tree grove",
+      desc: "Sunlit Eucalyptus Grove • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-18.JPG",
+      alt: "Sunset light glowing on cumulus cloud edges",
+      desc: "Sunset Light on Cumulus Cloud • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-19.JPG",
+      alt: "Asphalt highway stretching toward mountain hills",
+      desc: "Highway Road to Mountain Skyline • Don Salvador Benedicto, Negros Occidental"
+    },
+    {
+      file: "FM-20.JPG",
+      alt: "Magikland entrance building lit at dusk",
+      desc: "Magikland Theme Park Entrance • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-21.JPG",
+      alt: "Starry night sky and faint Milky Way",
+      desc: "Starry Night Sky Astrophotography • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-22.JPG",
+      alt: "Low angle view of Citadines building facade",
+      desc: "Citadines Hotel Architectural Facade • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-23.JPG",
+      alt: "Long exposure traffic light trails on avenue",
+      desc: "EDSA Long Exposure Light Trails • Pasay City, Metro Manila"
+    },
+    {
+      file: "FM-24.JPG",
+      alt: "Geometric faceted modern building exterior",
+      desc: "Geometric Faceted National Museum Exterior • Davao City, Davao del Sur"
+    },
+    {
+      file: "FM-25.JPG",
+      alt: "Motion blur long exposure of indoor roller coaster",
+      desc: "Indoor Roller Coaster at Star City • Pasay City, Metro Manila"
+    },
+    {
+      file: "FM-26.JPG",
+      alt: "Framed perspective of outrigger boats on beach",
+      desc: "Outrigger Boats Framed View on Shore • Enrique B. Magalona, Negros Occidental"
+    },
+    {
+      file: "FM-27.JPG",
+      alt: "Capitol Lagoon park reflection at night",
+      desc: "Capitol Park Lagoon Night Reflection • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-28.JPG",
+      alt: "Floodlit turf football field at night",
+      desc: "MOA Sky Football Pitch at Night • Pasay City, Metro Manila"
+    },
+    {
+      file: "FM-29.JPG",
+      alt: "Sunlit modern hotel lobby with floor shadows",
+      desc: "Citadines Hotel Lobby Interior • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-30.JPG",
+      alt: "Symmetrical window pattern on high-rise building",
+      desc: "SM North Block Exterior Pattern • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-31.JPG",
+      alt: "High angle indoor stairwell perspective",
+      desc: "USLS Indoor Stairwell Perspective • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-32.JPG",
+      alt: "Golden sunset silhouette of palm trees",
+      desc: "Golden Sunset Palm Tree Silhouettes • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-33.JPG",
+      alt: "Mount Fuji snow-capped peak landscape",
+      desc: "Mount Fuji Landscape View • Shizuoka, Japan"
+    },
+    {
+      file: "FM-34.JPG",
+      alt: "Row of pine trees on sunny lawn",
+      desc: "Norfolk Pine Tree Line on Lawn • Don Salvador Benedicto, Negros Occidental"
+    },
+    {
+      file: "FM-35.JPG",
+      alt: "Cebu Pacific A330neo parked on airport tarmac",
+      desc: "Cebu Pacific A330neo on NAIA • Pasay City, Metro Manila"
+    },
+    {
+      file: "FM-36.JPG",
+      alt: "Modern geometric glass dome roof lattice",
+      desc: "National Museum of Natural History Dome Roof • Manila, Metro Manila"
+    },
+    {
+      file: "FM-38.JPG",
+      alt: "Wooden outrigger boats floating in clear water",
+      desc: "Wooden Outrigger Boats in Clear Waters • San Carlos City, Negros Occidental"
+    },
+    {
+      file: "FM-39.JPG",
+      alt: "Commercial airplanes parked on wet airport tarmac",
+      desc: "Commercial Airplanes on Wet Apron • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-40.JPG",
+      alt: "Historical monument statue of warriors with cross",
+      desc: "Historical Revolution Monument • Cebu City, Cebu"
+    },
+    {
+      file: "FM-41.JPG",
+      alt: "Rainbow painted steps leading up green hilltop",
+      desc: "Rainbow Steps on Rooster Cafe Patag • Silay City, Negros Occidental"
+    },
+    {
+      file: "FM-42.JPG",
+      alt: "Modern glass building corner and wooden eaves",
+      desc: "Modern Glass Commercial Building Corner • Bacolod City, Negros Occidental"
+    },
+    {
+      file: "FM-43.JPG",
+      alt: "White water lilies blooming in pond",
+      desc: "Blooming Water Lilies in Pond • Murcia, Negros Occidental"
+    },
+    {
+      file: "FM-44.JPG",
+      alt: "Long wooden pier leading to floating bar in sea",
+      desc: "Lakawon Wooden Pier • Cadiz City, Negros Occidental"
+    }
+  ],
+  events: [
+    { file: "SE-01.jpg", alt: "Students inspecting clue with flashlights during night activity", desc: "Night Game Activity with Flashlights • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-02.jpg", alt: "Motion blur photo of student holding scales of justice", desc: "Motion Blur Concept Shot of Student Holding Scales of Justice • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-03.jpg", alt: "Stage dance performance", desc: "Stage Dance Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-04.jpg", alt: "Graduates seated inside arena during commencement", desc: "Graduation Ceremony Audience • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-05.jpg", alt: "Solo dancer under red stage lights", desc: "Solo Stage Dancer under Red Lights • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-06.jpg", alt: "Two student hosts singing on stage", desc: "Host Duo Performing on Stage • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-07.jpg", alt: "Pinning ceremony moment between students", desc: "Pinning Ceremony Moment • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-08.jpg", alt: "Football player dribbling on wet grass pitch", desc: "Football Match Action on Muddy Pitch • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-09.jpg", alt: "Graduation celebration with indoor pyrotechnics", desc: "Graduation Celebration with Stage Sparklers • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-10.jpg", alt: "Female student singing on stage in vintage costume", desc: "Stage Vocalist Performing in Costume • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-11.jpg", alt: "Green cheerdance team executing pyramid stunt", desc: "Green Cheerdance Stunt Pyramid • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-12.jpg", alt: "Student athletes shaking hands", desc: "Sportsmanship Handshake Between Student Athletes • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-13.jpg", alt: "Dancers in red jackets performing hip hop choreography", desc: "Hip-Hop Dancers in Red Jackets • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-14.jpg", alt: "Dance troupe performing routine on court floor", desc: "Modern Dance Troupe Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-15.jpg", alt: "Graduates in caps and gowns seated at graduation", desc: "Graduates Seated During Commencement Ceremony • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-16.jpg", alt: "Swimmers crouched on starting blocks at pool", desc: "Swimmers Ready on Starting Blocks • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-17.jpg", alt: "Crowd in stadium bleachers turning on phone flashlights", desc: "Crowd Lighting Up Arena with Phone Flashlights • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-18.jpg", alt: "Football player controlling ball during match", desc: "Football Match in Progress • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-19.jpg", alt: "Female performers smiling in blue costumes", desc: "Cheer Performers Smiling in Blue Uniforms • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-20.jpg", alt: "Performers in circus corset costumes on stage", desc: "Circus-Themed Stage Dance Performance • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-21.jpg", alt: "Students gathered at outdoor registration table", desc: "Student Outdoor Registration Booth • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-22.jpg", alt: "Cheer squad in yellow and black uniforms lined up", desc: "Cheer Dance Team in Yellow and Black Uniforms • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-23.jpg", alt: "Drummer playing live under purple and red lights", desc: "Drummer Performing Live Under Stage Lights • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-24.jpg", alt: "Student low crawling through grass obstacle course", desc: "Student Low Crawling in Obstacle Course • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-25.jpg", alt: "Students playing ultimate frisbee on field", desc: "Outdoor Ultimate Frisbee Match • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-26.jpg", alt: "Spectators cheering enthusiastically from bleachers", desc: "Spectators Cheering from Bleachers • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-27.jpg", alt: "Cheerdancers in blue dragon outfits holding pom-poms", desc: "Dragon-Themed Cheerdancers with Pom-Poms • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-28.jpg", alt: "Cheerdancer airborne stunt", desc: "Cheerdancer Airborne Stunt • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-29.jpg", alt: "Hip hop crew kneeling in matching white suits and sunglasses", desc: "Dance Crew in White Suits and Sunglasses • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-30.jpg", alt: "Dancers in silver outfits posing on arena floor", desc: "Silver Costume Dancers Floor Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-31.jpg", alt: "Pageant contestant walking on illuminated stage", desc: "Runway Pageant Walk on Stage • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-32.jpg", alt: "Orange cheer squad constructing human pyramid stunt", desc: "Orange Cheerdance Pyramid Stunt • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-33.jpg", alt: "Close-up shot of student graduation gowns", desc: "Close-Up of Graduation Gowns • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-34.jpg", alt: "Three female student greeters holding hand over heart", desc: "Hospitality Student Greeters • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-35.jpg", alt: "Faculty and staff posing on stage", desc: "Faculty Members Posing on Stage • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-36.jpg", alt: "Soccer teams shaking hands post game on muddy field", desc: "Football Teams Handshake After Match • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-37.jpg", alt: "Students playing cup water relay game", desc: "Teambuilding Water Cup Relay Game • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-38.jpg", alt: "Soccer player kicking ball splashing water puddle", desc: "Football Player Splashing Through Puddle • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-39.jpg", alt: "Audience members laughing inside auditorium", desc: "Audience Laughing in Auditorium • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-40.jpg", alt: "Speaker standing on outdoor stage facing audience", desc: "Outdoor Keynote Speaker on Stage • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-41.jpg", alt: "Indoor volleyball match viewed from behind spectator", desc: "Indoor Volleyball Game in Progress • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-42.jpg", alt: "Faculty members posing together on stage for Bayle event", desc: "Faculty Group Pose for Bayle Event • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-43.jpg", alt: "Dancers bending low in red and black patterned costumes", desc: "Contemporary Dancers Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-44.jpg", alt: "Students raising hands during pinning ceremony", desc: "Tourism and Hospitality Pinning Ceremony • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-45.jpg", alt: "Graduates on stage holding green diploma covers", desc: "Graduates Proudly Holding Diplomas • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-46.jpg", alt: "Cheer squad in metallic gold outfits holding pom-poms", desc: "Gold Cheer Dance Team Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-47.jpg", alt: "Basketball players in orange jerseys huddling on court", desc: "Basketball Team Huddle on Court • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-48.jpg", alt: "Cheerdancers in yellow and black cheer gear shouting", desc: "Cheerdancers Cheering with Pom-Poms • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-49.jpg", alt: "Students visiting Artists Hub booth setup", desc: "Artists' Hub Creative Booth • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-50.jpg", alt: "Student yearbook display booth on campus", desc: "La Salle Yearbook Booth Setup • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-51.jpg", alt: "Students performing dance skit on stage", desc: "Theatrical Skit Performance on Stage • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-52.jpg", alt: "Display boxes of customized yearbook samples", desc: "Display of Custom Yearbook Designs • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-53.jpg", alt: "Singer performing acoustic set under stage lighting", desc: "Singer Performing Live with Acoustic Guitar • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-54.jpg", alt: "Two female table tennis players high-fiving after match", desc: "Table Tennis Match Action • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-55.jpg", alt: "Wide shot of outdoor campus fair with tents and walking students", desc: "Outdoor Campus Fair and Booths • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-56.jpg", alt: "Crowd waving green light sticks in arena", desc: "Cheering Crowd with Green Light Sticks • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-57.jpg", alt: "Dance group in green tracksuits posing on court", desc: "Tracksuit Dance Crew Synchronized Pose • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-58.jpg", alt: "Male cheerdancer smiling during cheer routine", desc: "Cheer Performer Smiling Mid-Routine • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-59.jpg", alt: "Students in green huddling in emotional group hug", desc: "Emotional Group Hug in Green Uniforms • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-60.jpg", alt: "Priest holding document during blessing ceremony", desc: "Priest Officiating Blessing Ceremony • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-61.jpg", alt: "Two ultimate frisbee players tracking airborne disc", desc: "Ultimate Frisbee Action on Field • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-62.jpg", alt: "Female student cheering while waving orange flag", desc: "Student Cheering with Orange Banner • University of St. La Salle • Bacolod City • Negros Occidental" },
+    { file: "SE-63.jpg", alt: "Drumline percussionists playing marching drums live", desc: "Live Drumline Percussion Performance • University of St. La Salle • Bacolod City • Negros Occidental" }
+  ],
+  videos: [
+    {
+      id: 1,
+      title: "Manila 2024",
+      youtubeId: "K_9mOUj-flY",
+      thumb: "images/optimized/800/Video Thumbnails/VI-01-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-01.jpg",
+      duration: "1:01"
+    },
+    {
+      id: 2,
+      title: "USLS Campus Montage",
+      youtubeId: "fddAYV8uWgc",
+      thumb: "images/optimized/800/Video Thumbnails/VI-07-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-07.jpg",
+      duration: "0:41"
+    },
+    {
+      id: 3,
+      title: "USLS Medicine/Grad School 2026",
+      youtubeId: "cM-KBj6DkUo",
+      thumb: "images/optimized/800/Video Thumbnails/VI-08-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-08.jpg",
+      duration: "2:36"
+    },
+    {
+      id: 4,
+      title: "Liceo Yearbook 2022 Pictorial BTS",
+      youtubeId: "hJMdcnx4vAo",
+      thumb: "images/optimized/800/Video Thumbnails/VI-04-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-04.jpg",
+      duration: "0:51"
+    },
+    {
+      id: 5,
+      title: "Japan 2019 Trip",
+      youtubeId: "7Uw7Ce3XrhI",
+      thumb: "images/optimized/800/Video Thumbnails/VI-05-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-05.jpg",
+      duration: "7:13"
+    },
+    {
+      id: 6,
+      title: "Cebu-Bohol Trip",
+      youtubeId: "pWc_Zazh_s4",
+      thumb: "images/optimized/800/Video Thumbnails/VI-03-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/VI-03.jpg",
+      duration: "5:07"
+    }
+  ],
+  videos2: [
+    {
+      id: 7,
+      title: "Bocal-Bocal Spring Resort (NegOcc)",
+      youtubeId: "aF5C4z8kE9Y",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-01-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-01.jpg",
+      duration: "11:02"
+    },
+    {
+      id: 8,
+      title: "Lakawon Island (NegOcc)",
+      youtubeId: "CdWwZO6up68",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-07-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-07.jpg",
+      duration: "3:00"
+    },
+    {
+      id: 9,
+      title: "Silay Public Plaza (NegOcc)",
+      youtubeId: "yZpwDZSbuvE",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-03-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-03.jpg",
+      duration: "2:41"
+    },
+    {
+      id: 10,
+      title: "DSB-San Carlos (NegOcc)",
+      youtubeId: "EIlJnMlqwR0",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-04-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-04.jpg",
+      duration: "2:41"
+    },
+    {
+      id: 11,
+      title: "Bacolod Public Plaza (NegOcc)",
+      youtubeId: "i8wu38esF8c",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-05-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-05.jpg",
+      duration: "4:01"
+    },
+    {
+      id: 12,
+      title: "Capitol Park and Lagoon (NegOcc)",
+      youtubeId: "dSKSR867PfQ",
+      thumb: "images/optimized/800/Video Thumbnails/NASE-06-800.webp",
+      thumbFallback: "images/Video%20Thumbnails/NASE-06.jpg",
+      duration: "5:01"
+    }
+  ],
+  settings: {
+    about: {
+      bio: "Jan Carlo G. Niñonuevo is a photographer and IT enthusiast pursuing a Bachelor of Science in Information Technology at the University of St. La Salle. With experience in photojournalism and video editing, he has contributed to various media and student organizations, including The La Salle Yearbook, Tigris, Liceo de La Salle Yearbook, and MULTER Productions. Combining his technical and creative skills, he aims to work on innovative projects integrating technology and media.",
+      kitBody: "Nikon Z50",
+      kitPrimes: "Viltrox 25/56/85",
+      kitZooms: "16-50/50-250",
+      workPhoto: "Lightroom Classic",
+      workVideo: "Final Cut Pro",
+      workMachine: "M5 MacBook Air"
+    },
+    socials: {
+      facebook: "https://facebook.com/jcninoo",
+      instagram: "https://instagram.com/photos.jcnino",
+      email: "jcninonuevo@gmail.com"
+    },
+    seo: {
+      title: "Portfolio - JC Niñonuevo",
+      description: "Photography & cinematography portfolio of JC Niñonuevo. Drone aerials, editorial street frames, and cinematic storytelling. Based in Bacolod City.",
+      keywords: "photography, cinematography, drone, bacolod, portfolio, JC Niñonuevo"
+    },
+    app: {
+      maintenanceMode: false,
+      accentColor: "default",
+      sessionTimeout: 15
+    }
+  }
+};

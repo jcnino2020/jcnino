@@ -27,6 +27,7 @@
     { "source": "/space", "destination": "/space/", "permanent": true },
     { "source": "/truthlens", "destination": "/truthlens/", "permanent": true },
     { "source": "/usls", "destination": "/usls/", "permanent": true },
+    { "source": "/v2", "destination": "/v2/", "permanent": true },
     { "source": "/viaje", "destination": "/viaje/", "permanent": true },
     { "source": "/webanim", "destination": "/webanim/", "permanent": true },
     { "source": "/webanim/skyward", "destination": "/webanim/skyward/", "permanent": true },
