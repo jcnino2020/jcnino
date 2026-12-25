@@ -1,5 +1,5 @@
 import {visitorJourneys} from './visitor-journeys.js?v=1';
-import {statistics, mediaReport} from './report-charts.js?v=1';
+import {statistics, mediaReport} from './report-charts.js?v=2';
 const host = document.querySelector('#dashboard-traffic');
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = v => Number(v || 0).toLocaleString();

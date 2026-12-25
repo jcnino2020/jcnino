@@ -11,6 +11,12 @@ export function statistics(data,trend){
 export async function mediaReport(){
  const responses=await Promise.all(['/api/views','/api/likes'].map(async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('Media engagement is unavailable. Refresh to retry.');return r.json();}));
  const [views,likes]=responses;
- const rows=['highlights','drone','framed','events','videos','videos2'].flatMap(category=>(window.galleryData?.[category]||[]).map(item=>{const key=category.startsWith('videos')?item.title:item.file;return {title:item.desc||item.title||item.file,category,views:Number(views[key]||0),likes:Number(likes[key]||0)};})).sort((a,b)=>b.views-a.views);
+ const lookup=(map,key,fallback)=>Number(map?.[key]??map?.[fallback]??0);
+ const rows=['highlights','drone','framed','events','videos','videos2'].flatMap(category=>(window.galleryData?.[category]||[]).map(item=>{
+  const isVideo=category.startsWith('videos');
+  const key=isVideo?(item.youtubeId||item.title):String(item.file||'').replace(/\.[^.]+$/,'');
+  const fallback=isVideo?item.title:item.file;
+  return {title:item.desc||item.title||item.file,category,views:lookup(views,key,fallback),likes:lookup(likes,key,fallback)};
+ })).sort((a,b)=>b.views-a.views);
  return `<div class="traffic-table-scroll report-media-table" tabindex="0" role="region" aria-label="Media engagement"><table><thead><tr><th>Media</th><th>Collection</th><th>Views</th><th>Appreciations</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.title)}</td><td>${esc(r.category)}</td><td>${r.views.toLocaleString()}</td><td>${r.likes.toLocaleString()}</td></tr>`).join('')||'<tr><td colspan="4">No published media.</td></tr>'}</tbody></table></div>`;
 }

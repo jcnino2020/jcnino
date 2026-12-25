@@ -1147,9 +1147,10 @@
       cats.forEach(cat => {
         (localData[cat] || []).forEach((item, idx) => {
           const isVid = (cat === 'videos' || cat === 'videos2');
-          const id = isVid ? item.title : item.file;
-          const v = Number(realViewsMap[id] || realViewsMap[item.file] || 0);
-          const l = Number(realLikesMap[id] || realLikesMap[item.file] || 0);
+          const id = isVid ? (item.youtubeId || item.title) : String(item.file || '').replace(/\.[^.]+$/, '');
+          const fallbackId = isVid ? item.title : item.file;
+          const v = Number(realViewsMap[id] ?? realViewsMap[fallbackId] ?? 0);
+          const l = Number(realLikesMap[id] ?? realLikesMap[fallbackId] ?? 0);
           totalMediaViews += v;
           totalMediaLikes += l;
 
