@@ -41,9 +41,9 @@
   --info: #3B82F6;
   --info-bg: rgba(59, 130, 246, 0.1);
   --info-border: rgba(59, 130, 246, 0.25);
-  --purple: #A855F7;
-  --purple-bg: rgba(168, 85, 247, 0.1);
-  --purple-border: rgba(168, 85, 247, 0.25);
+  --purple: #5b5573;
+  --purple-bg: #eceaf1;
+  --purple-border: #cbc5d8;
 
   /* Strict Geometry Standards (NO PILLS) */
   --radius-xs: 4px;    /* Micro tags, status marks */
