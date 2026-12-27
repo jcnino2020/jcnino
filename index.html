@@ -721,7 +721,7 @@
       const container = document.getElementById('instagram-feed');
       if (!container) return;
       if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
-      fetch('/api/instagram?limit=8', { headers: { Accept: 'application/json' } })
+      fetch('/api/instagram?limit=6', { headers: { Accept: 'application/json' } })
         .then(res => (res.ok ? res.json() : null))
         .then(payload => {
           if (!payload || !Array.isArray(payload.posts) || !payload.posts.length) return;
