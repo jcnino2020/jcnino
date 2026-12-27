@@ -553,7 +553,7 @@
       </div>
     </section>
 
-    <!-- Instagram Profile Embed -->
+    <!-- Instagram Recent Posts (via /api/instagram) -->
     <section id="instagram" class="py-10 md:py-16 border-t border-border">
       <div class="max-w-7xl mx-auto px-6 sm:px-10">
         <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-6 md:mb-10 gap-6">
@@ -564,14 +564,11 @@
           <a href="https://instagram.com/photos.jcnino" target="_blank" rel="noopener noreferrer"
             class="text-text-muted hover:text-white text-sm underline underline-offset-4 transition-colors">@photos.jcnino →</a>
         </div>
-        <div class="instagram-embed-frame">
-          <iframe
-            src="https://www.instagram.com/photos.jcnino/embed"
-            title="Instagram feed for @photos.jcnino"
-            loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            scrolling="no"
-            allowtransparency="true"></iframe>
+        <div id="instagram-feed" class="instagram-feed" aria-live="polite">
+          <div class="instagram-empty">
+            <p>Latest photos from <span class="text-white font-semibold">@photos.jcnino</span> load here once connected.</p>
+            <a href="https://instagram.com/photos.jcnino" target="_blank" rel="noopener noreferrer">Open @photos.jcnino →</a>
+          </div>
         </div>
       </div>
     </section>
@@ -720,14 +717,61 @@
       });
     }
 
+    function loadInstagramFeed() {
+      const container = document.getElementById('instagram-feed');
+      if (!container) return;
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      fetch('/api/instagram?limit=8', { headers: { Accept: 'application/json' } })
+        .then(res => (res.ok ? res.json() : null))
+        .then(payload => {
+          if (!payload || !Array.isArray(payload.posts) || !payload.posts.length) return;
+          const items = payload.posts.map((post, i) => ({
+            id: i,
+            src: post.imageUrl,
+            base: 'IG-' + (post.id || i),
+            alt: post.caption || 'Instagram post by @photos.jcnino',
+            desc: post.caption ? `${post.caption} • @photos.jcnino` : 'Instagram post • @photos.jcnino',
+            media: { url: post.imageUrl, permalink: post.permalink || 'https://instagram.com/photos.jcnino' },
+          }));
+          const grid = document.createElement('div');
+          grid.className = 'instagram-grid';
+          items.forEach(item => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'instagram-card';
+            btn.setAttribute('aria-label', item.alt);
+            const rawCaption = escapeGalleryText(payload.posts[item.id].caption || '');
+            const isVideo = payload.posts[item.id].mediaType === 'VIDEO';
+            btn.innerHTML = `
+              <img src="${escapeGalleryText(item.src)}" alt="${escapeGalleryText(item.alt)}" loading="lazy" decoding="async" />
+              ${isVideo ? '<span class="instagram-video-badge" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' : ''}
+              ${rawCaption ? `<span class="instagram-card-overlay"><span class="instagram-card-caption">${rawCaption}</span></span>` : ''}
+            `;
+            btn.addEventListener('click', () => {
+              if (typeof openLightbox === 'function') {
+                openLightbox(item, items, btn);
+              } else {
+                window.open(item.media.permalink, '_blank', 'noopener,noreferrer');
+              }
+            });
+            grid.appendChild(btn);
+          });
+          container.innerHTML = '';
+          container.appendChild(grid);
+        })
+        .catch(() => {});
+    }
+
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
         renderHighlights();
         refreshLiveHighlights();
+        loadInstagramFeed();
       });
     } else {
       renderHighlights();
       refreshLiveHighlights();
+      loadInstagramFeed();
     }
   </script>
 

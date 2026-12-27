@@ -56,7 +56,7 @@
         },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://hrpupxen1pdkwvsa.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.instagram.com; connect-src 'self' https://hrpupxen1pdkwvsa.public.blob.vercel-storage.com https://api.bigdatacloud.net; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://hrpupxen1pdkwvsa.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://*.cdninstagram.com https://*.fbcdn.net; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://hrpupxen1pdkwvsa.public.blob.vercel-storage.com https://api.bigdatacloud.net; font-src 'self' data:; base-uri 'self'; frame-ancestors 'none'"
         }
       ]
     },
