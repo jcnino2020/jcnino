@@ -204,63 +204,63 @@ window.galleryData = {
   drone: [
     {
       file: "Drone-001.JPG",
-      alt: "Aerial view of coastal highway and beach in Sipalay",
-      desc: "Coastal Highway and Beach Coastline • Nabas, Aklan"
+      alt: "Aerial view of a paved road winding between a steep jungle-covered hillside and a narrow white beach bordered by calm blue water.",
+      desc: "Coastal Highway Hugging a Forested Mountain Slope • Nabas, Aklan"
     },
     {
       file: "Drone-002.JPG",
-      alt: "Aerial view of university track oval and grounds",
-      desc: "Aerial View of USLS Campus • Bacolod City, Negros Occidental"
+      alt: "Wide sunlit aerial panorama of the University of St. La Salle campus showing the oval athletic field, swimming pool, academic halls, and city skyline.",
+      desc: "USLS Track Oval, Pool, and New IS Building • Bacolod City, Negros Occidental"
     },
     {
       file: "Drone-003.JPG",
-      alt: "Aerial view of Silay town plaza and dome cathedral",
-      desc: "Aerial View of Silay Public Plaza • Silay City, Negros Occidental"
+      alt: "Aerial view of the domed San Diego Pro-Cathedral overlooking tree-lined Silay Public Plaza, busy Rizal Street, and wide green plains in the distance.",
+      desc: "San Diego Pro-Cathedral Beside Silay Public Plaza • Silay City, Negros Occidental"
     },
     {
       file: "Drone-004.JPG",
-      alt: "Aerial view of Lakawon Island shore",
-      desc: "Tropical Beach Shoreline at Lakawon Island • Cadiz City, Negros Occidental"
+      alt: "Aerial view down the narrow sandy tip of Lakawon Island bordered by turquoise shallows, lush green trees, and thatched resort cottages.",
+      desc: "White Sand Shoreline at Lakawon Island • Cadiz City, Negros Occidental"
     },
     {
       file: "Drone-005.JPG",
-      alt: "Nighttime view of rooftop swimming pool",
-      desc: "Rooftop Swimming Pool at L'Fisher Hotel • Bacolod City, Negros Occidental"
+      alt: "Night aerial view of the glowing blue rooftop swimming pool, potted palm islands, lounge chairs, and Cocoon bar deck at L'Fisher Hotel.",
+      desc: "Illuminated Rooftop Pool at L'Fisher Hotel • Bacolod City, Negros Occidental"
     },
     {
       file: "Drone-006.JPG",
-      alt: "Top-down view of wooden outrigger boat on sea",
-      desc: "Overhead View of Wooden Outrigger Boat • Roxas City, Capiz"
+      alt: "Direct top-down aerial shot of a narrow white-and-red outrigger canoe gliding past dark foaming waves breaking over coastal rocks.",
+      desc: "Wooden Outrigger Boat Floating Off Rocky Surf • Roxas City, Capiz"
     },
     {
       file: "Drone-007.JPG",
-      alt: "Aerial view of city river and surrounding buildings",
-      desc: "Aerial View of Urban River Channel • Roxas City, Capiz"
+      alt: "Elevated aerial view of a calm reflective river channel framed by market buildings, bridges, mangrove edges, and distant green hills.",
+      desc: "Panay River Winding Through Roxas City • Roxas City, Capiz"
     },
     {
       file: "Drone-008.JPG",
-      alt: "Aerial view of Provincial Capitol and Lagoon park",
-      desc: "Capitol Park and Lagoon Aerial View • Bacolod City, Negros Occidental"
+      alt: "Centered aerial shot looking down the green Capitol lagoon lawn toward the neoclassical Provincial Capitol, Ayala Malls Capitol Central, and the port horizon.",
+      desc: "Negros Occidental Provincial Capitol and Lagoon Lawn • Bacolod City, Negros Occidental"
     },
     {
       file: "Drone-009.JPG",
-      alt: "Tropical forest canopy with mountain background",
-      desc: "Tropical Forest Canopy and Mountain Ridge • Murcia, Negros Occidental"
+      alt: "Aerial view looking across rolling dense green tropical forest canopy toward a dark blue serrated mountain range under mottled clouds.",
+      desc: "Forested Foothills Beneath the Mountain Ridge • Murcia, Negros Occidental"
     },
     {
       file: "Drone-010.JPG",
-      alt: "Top-down view of boats docked at pier",
-      desc: "Aerial View of Boats Docked at Pier • San Carlos City, Negros Occidental"
+      alt: "Top-down aerial view of white outrigger boats leaving wakes in deep teal harbor water around a narrow concrete pier.",
+      desc: "Outrigger Boats Entering San Carlos Pier • San Carlos City, Negros Occidental"
     },
     {
       file: "Drone-012.JPG",
-      alt: "Sunset over agricultural fields and distant hills",
-      desc: "Sunset View Over Agricultural Fields • Silay City, Negros Occidental"
+      alt: "Atmospheric aerial view of a glowing sun dropping behind dark mountain silhouettes above shadowed farmland and warm twilight haze.",
+      desc: "Golden Sunset Descending Over Mountain Plains • Silay City, Negros Occidental"
     },
     {
       file: "TR-19.JPG",
-      alt: "Aerial view of school campus gymnasium and trees",
-      desc: "Aerial View of USLS Campus • Bacolod City, Negros Occidental"
+      alt: "High-angle aerial shot focusing on the large light-green roof of the USLS Coliseum surrounded by thick campus canopy and neighboring red-roofed homes.",
+      desc: "USLS Coliseum and Green Campus Courtyards • Bacolod City, Negros Occidental"
     },
     {
       file: "GH-23.JPG",
