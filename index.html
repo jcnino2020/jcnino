@@ -415,7 +415,8 @@
       </div>
     </section>
 
-    <!-- Instagram Recent Posts (via /api/instagram) -->
+    <!-- Instagram Recent Posts (temporarily disabled; backend lib/instagram.js and Vercel env vars remain ready) -->
+    <!--
     <section id="instagram" class="py-10 md:py-16 border-t border-border">
       <div class="max-w-7xl mx-auto px-6 sm:px-10">
         <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-6 md:mb-10 gap-6">
@@ -434,6 +435,7 @@
         </div>
       </div>
     </section>
+    -->
 
     <!-- Published In & Collaborations Strip -->
     <section id="collaborations" aria-label="Published in and collaborations" class="collaborations-strip border-t border-border">
@@ -767,12 +769,12 @@
       document.addEventListener('DOMContentLoaded', () => {
         renderHighlights();
         refreshLiveHighlights();
-        loadInstagramFeed();
+        // loadInstagramFeed(); // temporarily disabled
       });
     } else {
       renderHighlights();
       refreshLiveHighlights();
-      loadInstagramFeed();
+      // loadInstagramFeed(); // temporarily disabled
     }
   </script>
 
