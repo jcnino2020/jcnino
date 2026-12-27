@@ -325,7 +325,7 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 2;
   padding: 0;
   overflow: hidden;
   border: 1px solid #262626;
@@ -346,21 +346,35 @@
   outline-offset: 2px;
 }
 
-.home-page .instagram-card img {
+.home-page .instagram-card-bg {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  filter: blur(18px) brightness(0.45) saturate(1.1);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.home-page .instagram-card-fg {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transition: transform 320ms cubic-bezier(.16, 1, .3, 1);
 }
 
-.home-page .instagram-card:hover img {
-  transform: scale(1.03);
+.home-page .instagram-card:hover .instagram-card-fg {
+  transform: scale(1.02);
 }
 
 .home-page .instagram-card-overlay {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   align-items: flex-end;
   padding: 14px;
@@ -389,6 +403,7 @@
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -423,7 +438,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home-page .instagram-card,
-  .home-page .instagram-card img,
+  .home-page .instagram-card-fg,
   .home-page .instagram-card-overlay {
     transition: none;
   }

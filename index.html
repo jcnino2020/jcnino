@@ -743,7 +743,8 @@
             const rawCaption = escapeGalleryText(payload.posts[item.id].caption || '');
             const isVideo = payload.posts[item.id].mediaType === 'VIDEO';
             btn.innerHTML = `
-              <img src="${escapeGalleryText(item.src)}" alt="${escapeGalleryText(item.alt)}" loading="lazy" decoding="async" />
+              <img class="instagram-card-bg" src="${escapeGalleryText(item.src)}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+              <img class="instagram-card-fg" src="${escapeGalleryText(item.src)}" alt="${escapeGalleryText(item.alt)}" loading="lazy" decoding="async" />
               ${isVideo ? '<span class="instagram-video-badge" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>' : ''}
               ${rawCaption ? `<span class="instagram-card-overlay"><span class="instagram-card-caption">${rawCaption}</span></span>` : ''}
             `;
