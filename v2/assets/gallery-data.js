@@ -23,7 +23,7 @@ window.galleryData = {
     {
       file: "GH-03.jpg",
       alt: "Two white geese with orange beaks gliding left across emerald lagoon water speckled with falling raindrops and soft ripples.",
-      desc: "Two White Geese Swimming in the Rain • Bacolod City, Negros Occidental"
+      desc: "Two White Geese Swimming in the Rain at Bantug Lake Ranch • Bacolod City, Negros Occidental"
     },
     {
       file: "GH-04.jpg",
@@ -53,12 +53,12 @@ window.galleryData = {
     {
       file: "GH-09.jpg",
       alt: "Ensemble performers in colorful 1970s-inspired outfits raising their arms in a theatrical finale amid drifting stage haze on the reflective coliseum floor.",
-      desc: "Retro Musical Cast Taking a Final Pose on Arena Floor • USLS Coliseum, Bacolod City, Negros Occidental"
+      desc: "CAS Musical Cast Taking a Final Pose on the Arena Floor • USLS Coliseum, Bacolod City, Negros Occidental"
     },
     {
       file: "GH-10.jpg",
       alt: "Three singers in sparkling gold, royal blue, and crimson stage dresses posing dynamically with microphones in front of a drummer and glowing pink stage backdrop.",
-      desc: "Trio of Vocalists Performing in Gold, Blue, and Red • Bacolod City, Negros Occidental"
+      desc: "L-Week Vocalist Trio Performing in Gold, Blue, and Red • Bacolod City, Negros Occidental"
     },
     {
       file: "GH-11.jpg",
@@ -73,7 +73,7 @@ window.galleryData = {
     {
       file: "GH-13.jpg",
       alt: "Dramatic upward view framed by two dark gridded building walls, capturing a passenger airplane flying beneath bright sun glare and scattered white clouds.",
-      desc: "Airplane Crossing Blue Sky Between Modern Glass Facades • University of St. La Salle, Bacolod City, Negros Occidental"
+      desc: "Airplane Crossing Blue Sky Above the New IS Building • University of St. La Salle, Bacolod City, Negros Occidental"
     },
     {
       file: "GH-14.jpg",
@@ -88,7 +88,7 @@ window.galleryData = {
     {
       file: "GH-16.jpg",
       alt: "Medium close-up of a singer in a red distressed jacket adjusting an earpiece while holding a white microphone, engulfed in dramatic golden stage light rays.",
-      desc: "Vocalist Backlit by Radiating Yellow Stage Beams • USLS Coliseum, Bacolod City, Negros Occidental"
+      desc: "Cup of Joe Vocalist Backlit by Yellow Stage Beams • USLS Coliseum, Bacolod City, Negros Occidental"
     },
     {
       file: "GH-17.jpg",
@@ -113,12 +113,12 @@ window.galleryData = {
     {
       file: "GH-21.jpg",
       alt: "Dense nighttime street crowd walking between food stalls and red tents beneath overhead strings of orange and blue pennants along Lacson Street.",
-      desc: "Festival Crowd Under Rows of Pennants at Night • Lacson Street, Bacolod City, Negros Occidental"
+      desc: "MassKara Festival Crowd Under Rows of Pennants at Night • Lacson Street, Bacolod City, Negros Occidental"
     },
     {
       file: "GH-22.jpg",
       alt: "Architectural close-up showing parallel emerald green and lime green perforated metal louvers separated symmetrically by a vertical white concrete pillar.",
-      desc: "Green and Lime Perforated Louvers Divided by White Column • University of St. La Salle, Bacolod City, Negros Occidental"
+      desc: "Green and Lime Perforated Louvers at the New IS Building • University of St. La Salle, Bacolod City, Negros Occidental"
     },
     {
       file: "GH-24.jpg",
@@ -143,7 +143,7 @@ window.galleryData = {
     {
       file: "GH-29.jpg",
       alt: "High-angle aerial shot of the terracotta-roofed white octagonal bandstand centered on a sweeping black-and-white checkered plaza bordered by green trees.",
-      desc: "Checkered Plaza Surrounding the Bandstand Gazebo • Bacolod City, Negros Occidental"
+      desc: "Checkered Bacolod City Public Plaza Surrounding the Bandstand Gazebo • Bacolod City, Negros Occidental"
     },
     {
       file: "GH-30.jpg",
