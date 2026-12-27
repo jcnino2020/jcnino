@@ -1,5 +1,5 @@
-const GRAPH_BASE = 'https://graph.instagram.com/v21.0/me/media';
 const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
+const GRAPH_VERSION = 'v21.0';
 
 function safeHttpsURL(value) {
   if (typeof value !== 'string') return '';
@@ -21,13 +21,30 @@ export default async function handler(req, res) {
   const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 12) : 8;
 
   const token = (process.env.INSTAGRAM_ACCESS_TOKEN || '').trim();
+  const userId = (process.env.INSTAGRAM_USER_ID || '').trim();
   if (!token) {
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
     return res.status(200).json({ configured: false, posts: [] });
   }
 
+  // Unified Login / Facebook Login system-user tokens (EAA...) use graph.facebook.com/{ig-user-id}/media.
+  // Instagram Login tokens (IGAA...) use graph.instagram.com/me/media.
+  const isUnifiedToken = token.startsWith('EAA') || Boolean(userId);
+  if (isUnifiedToken && !/^\d{5,32}$/.test(userId)) {
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
+    return res.status(200).json({
+      configured: false,
+      error: 'Set INSTAGRAM_USER_ID for Unified Login tokens.',
+      posts: [],
+    });
+  }
+
+  const endpoint = isUnifiedToken
+    ? `https://graph.facebook.com/${GRAPH_VERSION}/${userId}/media`
+    : `https://graph.instagram.com/${GRAPH_VERSION}/me/media`;
+
   try {
-    const url = new URL(GRAPH_BASE);
+    const url = new URL(endpoint);
     url.searchParams.set('fields', FIELDS);
     url.searchParams.set('limit', String(limit));
     url.searchParams.set('access_token', token);
