@@ -299,6 +299,30 @@
   outline-offset: -2px;
 }
 
+.home-page .instagram-embed-frame {
+  width: 100%;
+  background: #fff;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.home-page .instagram-embed-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 460px;
+  height: 480px;
+  border: 0;
+  background: #fff;
+}
+
+@media (max-width: 639px) {
+  .home-page .instagram-embed-frame iframe {
+    min-height: 520px;
+    height: 560px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .home-page #contact-links .contact-link {
     transition: none;
