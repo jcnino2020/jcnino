@@ -2164,6 +2164,10 @@ function applyGlobalSettings() {
             if (settings.socials.instagram) link.href = settings.socials.instagram;
         });
 
+        document.querySelectorAll('a[href*="tiktok.com"]').forEach(link => {
+            if (settings.socials.tiktok) link.href = settings.socials.tiktok;
+        });
+
         const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
         emailLinks.forEach(link => {
             if (settings.socials.email) {

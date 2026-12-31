@@ -854,6 +854,7 @@ window.galleryData = {
     socials: {
       facebook: "https://facebook.com/jcninoo",
       instagram: "https://instagram.com/photos.jcnino",
+      tiktok: "https://www.tiktok.com/@jcninooo",
       email: "jcninonuevo@gmail.com"
     },
     seo: {
