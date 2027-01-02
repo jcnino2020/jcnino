@@ -583,6 +583,97 @@ p:last-child {
   background: var(--red);
 }
 
+/* Live schedule & PHT time readout */
+.live-sched-bar {
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--line);
+  padding: 0.62rem 0;
+  font-size: 0.87rem;
+  color: var(--ink-2);
+}
+.live-sched-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+}
+.live-sched-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 1rem;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  background: var(--ink-3);
+}
+.live-dot.is-open { background: #14804a; }
+.live-dot.is-break { background: #b4690e; }
+.live-dot.is-closed { background: #a8322d; }
+.sched-status-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hero-next-deadline {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(205, 224, 211, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--ink-on-green-2);
+}
+.hero-next-deadline strong {
+  color: #d7f9e4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+tr.is-past td {
+  opacity: 0.62;
+}
+tr.is-next {
+  background: #f2f8f4;
+}
+.countdown-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-left: 0.35rem;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--ink-2);
+}
+.countdown-badge.is-next {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+  color: var(--brand-hover);
+}
+.countdown-badge.is-soon {
+  background: var(--amber-bg);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.countdown-badge.is-past {
+  background: #f3f3ef;
+  color: var(--ink-3);
+}
+
 /* Sub-page Header */
 .page-hero {
   background: var(--bg-soft);

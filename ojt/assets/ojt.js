@@ -248,6 +248,172 @@
   updateChecklistCounts();
   pullFromCloud();
 
+  // --- Live PHT (Asia/Manila) time, CDC/clinic status, and deadline schedule ---
+  const PHT_TZ = 'Asia/Manila';
+  const SCHEDULE_EVENTS = [
+    { id: 'med-1', start: '2026-11-18', end: '2026-11-24', title: 'Main Clinic Medical Cert (CTH, CoE, CAS)' },
+    { id: 'med-2', start: '2026-11-25', end: '2026-12-02', title: 'Main Clinic Medical Cert (YAL-CBA & CCS)' },
+    { id: 'exit-1', start: '2027-01-25', end: '2027-01-25', title: "Seniors' Exit Seminar (CAS & CEd)" },
+    { id: 'exit-2', start: '2027-01-29', end: '2027-01-29', title: "Seniors' Exit Seminar (CCS & others)" },
+    { id: 'dtr-feb', start: '2027-02-05', end: '2027-02-05', title: 'Monthly DTR & Activity Sheets (Feb)' },
+    { id: 'dtr-mar', start: '2027-03-05', end: '2027-03-05', title: 'Monthly DTR & Activity Sheets (Mar)' },
+    { id: 'jobfair-on', start: '2027-03-19', end: '2027-03-19', title: 'Job Fair (Onsite)' },
+    { id: 'dtr-apr', start: '2027-04-02', end: '2027-04-02', title: 'Monthly DTR & Activity Sheets (Apr)' },
+    { id: 'jobfair-vr', start: '2027-04-16', end: '2027-04-16', title: 'Job Fair (Virtual)' },
+    { id: 'portfolio', start: '2027-04-30', end: '2027-04-30', title: 'Internship Portfolio Deadline' },
+    { id: 'dtr-may', start: '2027-05-07', end: '2027-05-07', title: 'Monthly DTR & Activity Sheets (May)' }
+  ];
+
+  function getPHTParts(date) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: PHT_TZ,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      weekday: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(date);
+    const map = {};
+    parts.forEach((p) => { map[p.type] = p.value; });
+    const h = Number(map.hour) % 24;
+    const m = Number(map.minute);
+    const ymd = `${map.year}-${map.month}-${map.day}`;
+    return { ymd, weekday: map.weekday, hour: h, minute: m, mins: h * 60 + m };
+  }
+
+  function dayDiff(fromYmd, toYmd) {
+    const a = Date.parse(`${fromYmd}T00:00:00Z`);
+    const b = Date.parse(`${toYmd}T00:00:00Z`);
+    return Math.round((b - a) / 86400000);
+  }
+
+  function getCdcStatus(p) {
+    const isWeekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(p.weekday);
+    if (!isWeekday) return { cls: 'is-closed', text: 'CDC Closed (weekend)' };
+    if (p.mins >= 480 && p.mins < 690) return { cls: 'is-open', text: 'CDC Receiving (until 11:30 AM)' };
+    if (p.mins >= 690 && p.mins < 810) return { cls: 'is-break', text: 'CDC Lunch break (Releasing 1:30 PM)' };
+    if (p.mins >= 810 && p.mins < 1050) return { cls: 'is-open', text: 'CDC Releasing (until 5:30 PM)' };
+    if (p.mins < 480) return { cls: 'is-closed', text: 'CDC Opens 8:00 AM (Receiving)' };
+    return { cls: 'is-closed', text: 'CDC Closed (opens 8:00 AM)' };
+  }
+
+  function getClinicDoctors(p) {
+    const isClinicDay = ['Mon', 'Tue', 'Wed', 'Thu'].includes(p.weekday);
+    if (!isClinicDay) return { cls: 'is-closed', text: 'Clinic: Mon–Thu only' };
+    const onDuty = [];
+    if (p.mins >= 480 && p.mins < 840) onDuty.push('Doc Sam');
+    if (p.mins >= 630 && p.mins < 810) onDuty.push('Doc Erika');
+    if (p.mins >= 840 && p.mins < 990) onDuty.push('Doc Love');
+    if (onDuty.length) return { cls: 'is-open', text: `Clinic on duty: ${onDuty.join(' & ')}` };
+    return { cls: 'is-closed', text: 'Clinic: No doctor on duty' };
+  }
+
+  function renderLiveSchedule() {
+    const now = new Date();
+    const p = getPHTParts(now);
+    const timeLabel = new Intl.DateTimeFormat('en-US', {
+      timeZone: PHT_TZ,
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit'
+    }).format(now) + ' PHT';
+
+    const cdc = getCdcStatus(p);
+    const clinic = getClinicDoctors(p);
+
+    let nextEv = null;
+    for (const ev of SCHEDULE_EVENTS) {
+      if (ev.end >= p.ymd) {
+        nextEv = ev;
+        break;
+      }
+    }
+
+    const nextText = nextEv
+      ? (() => {
+          const d = dayDiff(p.ymd, nextEv.start);
+          const rel = d <= 0 ? (p.ymd <= nextEv.end ? 'Today' : 'Passed') : d === 1 ? 'Tomorrow' : `in ${d} days`;
+          return { title: nextEv.title, rel, full: `Next: ${nextEv.title} (${rel})` };
+        })()
+      : { title: 'All A.Y. 2026–2027 dates passed', rel: 'Done', full: 'All listed A.Y. 2026–2027 dates have passed' };
+
+    document.querySelectorAll('[data-live-clock]').forEach((el) => { el.textContent = timeLabel; });
+    document.querySelectorAll('[data-cdc-status]').forEach((el) => { el.textContent = cdc.text; });
+    document.querySelectorAll('[data-cdc-dot]').forEach((el) => { el.className = `live-dot ${cdc.cls}`; });
+    document.querySelectorAll('[data-clinic-status]').forEach((el) => { el.textContent = clinic.text; });
+    document.querySelectorAll('[data-clinic-dot]').forEach((el) => { el.className = `live-dot ${clinic.cls}`; });
+    document.querySelectorAll('[data-next-event-title]').forEach((el) => { el.textContent = nextText.title; });
+    document.querySelectorAll('[data-next-event-rel]').forEach((el) => { el.textContent = nextText.rel; });
+    document.querySelectorAll('[data-next-event-full]').forEach((el) => { el.textContent = nextText.full; });
+
+    // Annotate schedule table rows if present
+    let foundNext = false;
+    document.querySelectorAll('tr[data-start-date]').forEach((row) => {
+      const start = row.getAttribute('data-start-date');
+      const end = row.getAttribute('data-end-date') || start;
+      const badge = row.querySelector('[data-row-countdown]');
+      row.classList.remove('is-past', 'is-next');
+      if (end < p.ymd) {
+        row.classList.add('is-past');
+        if (badge) { badge.textContent = 'Passed'; badge.className = 'countdown-badge is-past'; }
+      } else if (start <= p.ymd && p.ymd <= end) {
+        row.classList.add('is-next');
+        foundNext = true;
+        if (badge) { badge.textContent = 'Today'; badge.className = 'countdown-badge is-soon'; }
+      } else {
+        const d = dayDiff(p.ymd, start);
+        if (!foundNext) {
+          row.classList.add('is-next');
+          foundNext = true;
+          if (badge) { badge.textContent = d === 1 ? 'Next · Tomorrow' : `Next · in ${d}d`; badge.className = 'countdown-badge is-next'; }
+        } else if (d <= 14) {
+          if (badge) { badge.textContent = `in ${d}d`; badge.className = 'countdown-badge is-soon'; }
+        } else if (badge) {
+          badge.textContent = `in ${d}d`;
+          badge.className = 'countdown-badge';
+        }
+      }
+    });
+  }
+
+  // Inject compact live time & CDC status bar right under the header on every page
+  const header = document.querySelector('.site-header');
+  if (header && !document.getElementById('live-sched-bar')) {
+    const bar = document.createElement('div');
+    bar.id = 'live-sched-bar';
+    bar.className = 'live-sched-bar';
+    bar.innerHTML =
+      '<div class="container live-sched-inner">' +
+        '<div class="live-sched-group">' +
+          '<span class="sched-status-label" data-live-clock></span>' +
+          '<span class="sched-status-label"><span class="live-dot" data-cdc-dot aria-hidden="true"></span><span data-cdc-status></span></span>' +
+          '<span class="sched-status-label"><span class="live-dot" data-clinic-dot aria-hidden="true"></span><span data-clinic-status></span></span>' +
+        '</div>' +
+        '<a href="schedule.html" class="sched-status-label" style="color:var(--brand);text-decoration:none;" data-next-event-full></a>' +
+      '</div>';
+    header.insertAdjacentElement('afterend', bar);
+  }
+
+  renderLiveSchedule();
+  setInterval(renderLiveSchedule, 30000);
+
+  // Hide-past toggle on schedule page
+  const hidePastBtn = document.getElementById('toggle-past-dates');
+  if (hidePastBtn) {
+    let hiding = false;
+    hidePastBtn.addEventListener('click', () => {
+      hiding = !hiding;
+      hidePastBtn.classList.toggle('active', hiding);
+      hidePastBtn.textContent = hiding ? 'Show past dates' : 'Hide past dates';
+      document.querySelectorAll('tr.is-past').forEach((r) => { r.hidden = hiding; });
+    });
+  }
+
   // --- Copy buttons ---
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', async () => {

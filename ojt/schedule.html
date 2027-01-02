@@ -72,6 +72,7 @@
             <button type="button" class="filter-btn" data-filter="portfolio">Portfolio</button>
           </div>
           <input type="search" class="search-input" data-search placeholder="Filter by college or event" aria-label="Search schedule" />
+          <button type="button" class="filter-btn" id="toggle-past-dates">Hide past dates</button>
         </div>
 
         <div class="table-wrap">
@@ -86,78 +87,78 @@
               </tr>
             </thead>
             <tbody>
-              <tr data-item data-category="medical">
-                <td class="date-cell">Nov 18 – 24, 2026</td>
+              <tr data-item data-category="medical" data-start-date="2026-11-18" data-end-date="2026-11-24">
+                <td class="date-cell">Nov 18 – 24, 2026 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Wed–Tue</td>
                 <td><strong>Main Clinic Medical Certificate</strong></td>
                 <td>CTH, College of Engineering (CoE), &amp; CAS (Mon–Thu doctor hours)</td>
                 <td><span class="chip chip-neutral">Medical</span></td>
               </tr>
-              <tr data-item data-category="medical">
-                <td class="date-cell">Nov 25 – Dec 2, 2026</td>
+              <tr data-item data-category="medical" data-start-date="2026-11-25" data-end-date="2026-12-02">
+                <td class="date-cell">Nov 25 – Dec 2, 2026 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Wed–Wed</td>
                 <td><strong>Main Clinic Medical Certificate</strong></td>
                 <td>Yu An Log – CBA &amp; College of Computing Studies (CCS)</td>
                 <td><span class="chip chip-neutral">Medical</span></td>
               </tr>
-              <tr data-item data-category="event">
-                <td class="date-cell">Jan 25, 2027</td>
+              <tr data-item data-category="event" data-start-date="2027-01-25" data-end-date="2027-01-25">
+                <td class="date-cell">Jan 25, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Monday</td>
                 <td><strong>Seniors' Exit Seminar</strong></td>
                 <td>CAS &amp; CEd — <strong>Clearance requirement</strong> (absence causes AIMS deficiency)</td>
                 <td><span class="chip chip-amber">Clearance</span></td>
               </tr>
-              <tr data-item data-category="event">
-                <td class="date-cell">Jan 29, 2027</td>
+              <tr data-item data-category="event" data-start-date="2027-01-29" data-end-date="2027-01-29">
+                <td class="date-cell">Jan 29, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Seniors' Exit Seminar</strong></td>
                 <td>CBA, CCS, CoE, CTH, &amp; CoN — <strong>Clearance requirement</strong></td>
                 <td><span class="chip chip-amber">Clearance</span></td>
               </tr>
-              <tr data-item data-category="dtr">
-                <td class="date-cell">Feb 5, 2027</td>
+              <tr data-item data-category="dtr" data-start-date="2027-02-05" data-end-date="2027-02-05">
+                <td class="date-cell">Feb 5, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Monthly DTR &amp; Activity Sheets</strong></td>
                 <td>1st Friday of February — upload to Google Drive &amp; retain original copy</td>
                 <td><span class="chip chip-green">DTR</span></td>
               </tr>
-              <tr data-item data-category="dtr">
-                <td class="date-cell">Mar 5, 2027</td>
+              <tr data-item data-category="dtr" data-start-date="2027-03-05" data-end-date="2027-03-05">
+                <td class="date-cell">Mar 5, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Monthly DTR &amp; Activity Sheets</strong></td>
                 <td>1st Friday of March — upload to Google Drive &amp; retain original copy</td>
                 <td><span class="chip chip-green">DTR</span></td>
               </tr>
-              <tr data-item data-category="event">
-                <td class="date-cell">Mar 19, 2027</td>
+              <tr data-item data-category="event" data-start-date="2027-03-19" data-end-date="2027-03-19">
+                <td class="date-cell">Mar 19, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Job Fair (Onsite)</strong></td>
                 <td>Hosted by USLS CDC — <strong>Clearance requirement</strong></td>
                 <td><span class="chip chip-amber">Clearance</span></td>
               </tr>
-              <tr data-item data-category="dtr">
-                <td class="date-cell">Apr 2, 2027</td>
+              <tr data-item data-category="dtr" data-start-date="2027-04-02" data-end-date="2027-04-02">
+                <td class="date-cell">Apr 2, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Monthly DTR &amp; Activity Sheets</strong></td>
                 <td>1st Friday of April — upload to Google Drive &amp; retain original copy</td>
                 <td><span class="chip chip-green">DTR</span></td>
               </tr>
-              <tr data-item data-category="event">
-                <td class="date-cell">Apr 16, 2027</td>
+              <tr data-item data-category="event" data-start-date="2027-04-16" data-end-date="2027-04-16">
+                <td class="date-cell">Apr 16, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Job Fair (Virtual)</strong></td>
                 <td>Hosted online by USLS Career Development Centre</td>
                 <td><span class="chip chip-green">Event</span></td>
               </tr>
-              <tr data-item data-category="portfolio">
-                <td class="date-cell">Apr 30, 2027</td>
+              <tr data-item data-category="portfolio" data-start-date="2027-04-30" data-end-date="2027-04-30">
+                <td class="date-cell">Apr 30, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Internship Portfolio Deadline</strong></td>
                 <td>Both softcopy (Drive) &amp; hardcopy (white cover, green font via Upress &rarr; CDC)</td>
                 <td><span class="chip chip-red">Final Deadline</span></td>
               </tr>
-              <tr data-item data-category="dtr">
-                <td class="date-cell">May 7, 2027</td>
+              <tr data-item data-category="dtr" data-start-date="2027-05-07" data-end-date="2027-05-07">
+                <td class="date-cell">May 7, 2027 <span class="countdown-badge" data-row-countdown></span></td>
                 <td>Friday</td>
                 <td><strong>Monthly DTR &amp; Activity Sheets</strong></td>
                 <td>1st Friday of May — upload to Google Drive &amp; retain original copy</td>
