@@ -1,5 +1,6 @@
 import photoPlaceHandler from '../lib/photo-place.js';
 import instagramHandler from '../lib/instagram.js';
+import ojtProgressHandler from '../lib/ojt-progress.js';
 import { publicGallery } from '../lib/public-gallery.js';
 import { randomUUID } from 'node:crypto';
 import { authenticated, prepareResponse } from '../lib/admin-session.js';
@@ -9,6 +10,7 @@ export function createGalleryHandler(getCollection = galleryCollection) {
   return async function handler(req, res) {
     if (!prepareResponse(req, res)) return;
     if (req.query?.instagram === '1') return instagramHandler(req, res);
+    if (req.query?.ojt === '1') return ojtProgressHandler(req, res);
     if (req.method === 'GET' && req.query?.place === '1') return photoPlaceHandler(req, res);
     const script = req.method === 'GET' && req.query?.format === 'js';
     if (script) res.setHeader('Content-Type', 'application/javascript; charset=utf-8');

@@ -3,6 +3,7 @@
   "outputDirectory": ".",
   "rewrites": [
     { "source": "/api/instagram", "destination": "/api/gallery?instagram=1" },
+    { "source": "/api/ojt-progress", "destination": "/api/gallery?ojt=1" },
     { "source": "/api/ip-telemetry", "destination": "/api/ai?ip=telemetry" },
     { "source": "/api/ip-summary", "destination": "/api/ai?ip=summary" },
     { "source": "/api/ip-chat", "destination": "/api/ai?ip=chat" },
