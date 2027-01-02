@@ -1,6 +1,10 @@
 /* Shared client behavior for ojt.jcnino.dev */
 (function () {
   const STORAGE_KEY = 'usls_ojt_checklist_v1';
+  const META_KEY = 'usls_ojt_sync_meta_v1';
+  const SYNC_KEY_STORAGE = 'usls_ojt_sync_key_v1';
+  const API_ENDPOINT = '/api/ojt-progress';
+  const DEFAULT_SYNC_KEY = 'jc';
 
   // --- Toast notification ---
   let toastTimer = null;
@@ -41,7 +45,22 @@
     });
   }
 
-  // --- Persistent checklists ---
+  // --- Persistent checklists (localStorage + MongoDB cloud sync) ---
+  function getSyncKey() {
+    try {
+      const k = (localStorage.getItem(SYNC_KEY_STORAGE) || DEFAULT_SYNC_KEY).trim().toLowerCase();
+      return /^[a-z0-9_-]{2,32}$/.test(k) ? k : DEFAULT_SYNC_KEY;
+    } catch {
+      return DEFAULT_SYNC_KEY;
+    }
+  }
+  function setSyncKey(raw) {
+    const k = String(raw || '').trim().toLowerCase();
+    if (!/^[a-z0-9_-]{2,32}$/.test(k)) return null;
+    try { localStorage.setItem(SYNC_KEY_STORAGE, k); } catch {}
+    return k;
+  }
+
   function loadState() {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -49,11 +68,20 @@
       return {};
     }
   }
-  function saveState(state) {
+  function saveState(state, updatedAt) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: updatedAt || new Date().toISOString() }));
     } catch {
       // Ignore storage quota errors
+    }
+  }
+  function loadLocalUpdatedAt() {
+    try {
+      const meta = JSON.parse(localStorage.getItem(META_KEY) || '{}');
+      return meta.updatedAt || null;
+    } catch {
+      return null;
     }
   }
 
@@ -68,6 +96,22 @@
     'comp-journal', 'comp-insights', 'comp-sef', 'comp-pics', 'comp-eval',
     'comp-cert', 'comp-soft', 'comp-hard', 'comp-pass'
   ];
+
+  function applyStateToCheckboxes(state) {
+    document.querySelectorAll('input[type="checkbox"][data-check-id]').forEach((box) => {
+      box.checked = Boolean(state[box.getAttribute('data-check-id')]);
+    });
+  }
+
+  function setSyncStatus(mode, text) {
+    document.querySelectorAll('[data-sync-text]').forEach((el) => {
+      el.textContent = text;
+    });
+    document.querySelectorAll('[data-sync-dot]').forEach((dot) => {
+      dot.classList.toggle('is-saving', mode === 'saving');
+      dot.classList.toggle('is-local', mode === 'local');
+    });
+  }
 
   function updateChecklistCounts() {
     const state = loadState();
@@ -92,16 +136,74 @@
     });
   }
 
-  const state = loadState();
+  let pushTimer = null;
+  async function pushToCloud(nextState) {
+    setSyncStatus('saving', 'Saving to MongoDB…');
+    try {
+      const res = await fetch(API_ENDPOINT, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key: getSyncKey(), checked: nextState })
+      });
+      if (!res.ok) throw new Error('Sync HTTP ' + res.status);
+      const data = await res.json();
+      if (data.updatedAt) saveState(nextState, data.updatedAt);
+      setSyncStatus('ok', `Synced (${getSyncKey()})`);
+    } catch {
+      setSyncStatus('local', 'Saved locally (offline)');
+    }
+  }
+
+  function scheduleCloudPush(nextState) {
+    clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => pushToCloud(nextState), 220);
+  }
+
+  async function pullFromCloud() {
+    setSyncStatus('saving', 'Syncing…');
+    try {
+      const key = getSyncKey();
+      const res = await fetch(`${API_ENDPOINT}?key=${encodeURIComponent(key)}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Sync HTTP ' + res.status);
+      const data = await res.json();
+      const remoteChecked = data.checked || {};
+      const localChecked = loadState();
+      const remoteHasData = Boolean(data.updatedAt);
+      const localHasData = Object.keys(localChecked).length > 0;
+      const localTs = loadLocalUpdatedAt();
+
+      if (remoteHasData) {
+        const remoteTime = new Date(data.updatedAt).getTime();
+        const localTime = localTs ? new Date(localTs).getTime() : 0;
+        if (!localHasData || remoteTime >= localTime) {
+          saveState(remoteChecked, data.updatedAt);
+          applyStateToCheckboxes(remoteChecked);
+          updateChecklistCounts();
+        } else {
+          await pushToCloud(localChecked);
+          return;
+        }
+      } else if (localHasData) {
+        await pushToCloud(localChecked);
+        return;
+      }
+      setSyncStatus('ok', `Synced (${key})`);
+    } catch {
+      setSyncStatus('local', 'Saved locally');
+    }
+  }
+
+  const initialState = loadState();
+  applyStateToCheckboxes(initialState);
   document.querySelectorAll('input[type="checkbox"][data-check-id]').forEach((box) => {
-    const id = box.getAttribute('data-check-id');
-    box.checked = Boolean(state[id]);
     box.addEventListener('change', () => {
+      const id = box.getAttribute('data-check-id');
       const next = loadState();
       if (box.checked) next[id] = true;
       else delete next[id];
       saveState(next);
       updateChecklistCounts();
+      scheduleCloudPush(next);
     });
   });
 
@@ -123,11 +225,28 @@
       }
       saveState(next);
       updateChecklistCounts();
+      scheduleCloudPush(next);
       showToast('Checklist cleared');
     });
   });
 
+  document.querySelectorAll('[data-sync-key-btn]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = getSyncKey();
+      const input = window.prompt('Enter your sync code (2–32 letters/numbers, e.g. "jc"). Use the same code on your phone and laptop:', current);
+      if (input === null) return;
+      const valid = setSyncKey(input);
+      if (!valid) {
+        showToast('Use 2–32 letters, numbers, - or _');
+        return;
+      }
+      showToast(`Sync code set to "${valid}"`);
+      pullFromCloud();
+    });
+  });
+
   updateChecklistCounts();
+  pullFromCloud();
 
   // --- Copy buttons ---
   document.querySelectorAll('[data-copy]').forEach((btn) => {

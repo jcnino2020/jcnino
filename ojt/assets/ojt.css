@@ -522,6 +522,67 @@ p:last-child {
   transition: width 320ms var(--ease);
 }
 
+/* Cloud sync bar */
+.sync-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-on-green-2);
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #8ee3b0;
+  flex-shrink: 0;
+}
+.sync-dot.is-saving {
+  background: #f6c96e;
+}
+.sync-dot.is-local {
+  background: #d9a7a5;
+}
+.sync-key-btn {
+  background: transparent;
+  border: 1px solid rgba(205, 224, 211, 0.3);
+  color: #e4f2e8;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.sync-key-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.sync-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.sync-inline .sync-dot {
+  background: var(--brand);
+}
+.sync-inline .sync-dot.is-saving {
+  background: var(--amber);
+}
+.sync-inline .sync-dot.is-local {
+  background: var(--red);
+}
+
 /* Sub-page Header */
 .page-hero {
   background: var(--bg-soft);

@@ -12,7 +12,7 @@
       "destination": "/ojt/index.html"
     },
     {
-      "source": "/:path((?!ojt(?:/|$)).*)",
+      "source": "/:path((?!(?:ojt|api)(?:/|$)).*)",
       "has": [{ "type": "host", "value": "ojt.jcnino.dev" }],
       "destination": "/ojt/:path"
     }
