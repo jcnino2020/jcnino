@@ -253,6 +253,8 @@
   const SCHEDULE_EVENTS = [
     { id: 'med-1', start: '2026-11-18', end: '2026-11-24', title: 'Main Clinic Medical Cert (CTH, CoE, CAS)' },
     { id: 'med-2', start: '2026-11-25', end: '2026-12-02', title: 'Main Clinic Medical Cert (YAL-CBA & CCS)' },
+    { id: 'ojt-start', start: '2027-01-04', end: '2027-01-04', title: 'First Day of OJT — LGU Bacolod (MITCS)' },
+    { id: 'day5', start: '2027-01-08', end: '2027-01-08', title: 'Day-5 Deployment Docs Due (2.4.1–2.4.7)' },
     { id: 'exit-1', start: '2027-01-25', end: '2027-01-25', title: "Seniors' Exit Seminar (CAS & CEd)" },
     { id: 'exit-2', start: '2027-01-29', end: '2027-01-29', title: "Seniors' Exit Seminar (CCS & others)" },
     { id: 'dtr-feb', start: '2027-02-05', end: '2027-02-05', title: 'Monthly DTR & Activity Sheets (Feb)' },
