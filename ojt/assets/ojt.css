@@ -1044,12 +1044,12 @@ tbody td strong {
   font-variant-numeric: tabular-nums;
 }
 .wb-50 { width: 50%; background: #0e5a36; }
-.wb-30 { width: 30%; background: #2d7d57; }
-.wb-20 { width: 20%; background: #5a9c7a; }
+.wb-30 { width: 30%; background: #1d6b45; }
+.wb-20 { width: 20%; background: #a8d5bc; color: #0e3522; }
 .wb-a-30a { width: 30%; background: #0e5a36; }
-.wb-a-30b { width: 30%; background: #206b47; }
-.wb-a-20a { width: 20%; background: #488c6a; }
-.wb-a-20b { width: 20%; background: #6ea88a; }
+.wb-a-30b { width: 30%; background: #1d6b45; }
+.wb-a-20a { width: 20%; background: #74b892; color: #0d2b1c; }
+.wb-a-20b { width: 20%; background: #b8dfc8; color: #0d2b1c; }
 
 /* Filters & Search */
 .toolbar {
