@@ -1,0 +1,10 @@
+{
+  "name": "ojt-jcnino-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "USLS OJT & Internship Guide for ojt.jcnino.dev",
+  "type": "module",
+  "dependencies": {
+    "mongodb": "^6.5.0"
+  }
+}
