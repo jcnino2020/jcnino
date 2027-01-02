@@ -5,7 +5,17 @@
     { "source": "/api/instagram", "destination": "/api/gallery?instagram=1" },
     { "source": "/api/ip-telemetry", "destination": "/api/ai?ip=telemetry" },
     { "source": "/api/ip-summary", "destination": "/api/ai?ip=summary" },
-    { "source": "/api/ip-chat", "destination": "/api/ai?ip=chat" }
+    { "source": "/api/ip-chat", "destination": "/api/ai?ip=chat" },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "ojt.jcnino.dev" }],
+      "destination": "/ojt/index.html"
+    },
+    {
+      "source": "/:path((?!ojt(?:/|$)).*)",
+      "has": [{ "type": "host", "value": "ojt.jcnino.dev" }],
+      "destination": "/ojt/:path"
+    }
   ],
   "redirects": [
     {
@@ -21,6 +31,7 @@
     { "source": "/hydroalert", "destination": "/hydroalert/", "permanent": true },
     { "source": "/hydroalert/mobile", "destination": "/hydroalert/mobile/", "permanent": true },
     { "source": "/jsonfeed", "destination": "/jsonfeed/", "permanent": true },
+    { "source": "/ojt", "destination": "/ojt/", "permanent": true },
     { "source": "/photorss", "destination": "/photorss/", "permanent": true },
     { "source": "/projects", "destination": "/projects/", "permanent": true },
     { "source": "/quanti0216", "destination": "/quanti0216/", "permanent": true },
