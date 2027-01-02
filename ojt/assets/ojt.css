@@ -549,7 +549,7 @@ p:last-child {
   background: #f6c96e;
 }
 .sync-dot.is-local {
-  background: #d9a7a5;
+  background: #f0b6b4;
 }
 .sync-key-btn {
   background: transparent;
@@ -932,16 +932,51 @@ tr.is-next {
 }
 .qr-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
   gap: 0.5rem;
   justify-content: flex-end;
-  min-width: 210px;
+  min-width: 215px;
 }
 @media (max-width: 720px) {
   .qr-actions {
+    flex-wrap: wrap;
     justify-content: flex-start;
     min-width: 0;
   }
+}
+.qr-thumb-placeholder {
+  width: 112px;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand-border);
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+}
+.snapshot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+  margin-top: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+.day-cell {
+  white-space: nowrap;
 }
 
 /* Data Tables */

@@ -72,8 +72,10 @@
             <button type="button" class="filter-btn" data-filter="dtr">Monthly DTR</button>
             <button type="button" class="filter-btn" data-filter="portfolio">Portfolio</button>
           </div>
-          <input type="search" class="search-input" data-search placeholder="Filter by college or event" aria-label="Search schedule" />
-          <button type="button" class="filter-btn" id="toggle-past-dates">Hide past dates</button>
+          <div class="toolbar-right">
+            <input type="search" class="search-input" data-search placeholder="Filter by college or event" aria-label="Search schedule" />
+            <button type="button" class="filter-btn" id="toggle-past-dates">Hide past dates</button>
+          </div>
         </div>
 
         <div class="table-wrap">
@@ -90,14 +92,14 @@
             <tbody>
               <tr data-item data-category="medical" data-start-date="2026-11-18" data-end-date="2026-11-24">
                 <td class="date-cell">Nov 18 – 24, 2026 <span class="countdown-badge" data-row-countdown></span></td>
-                <td>Wed–Tue</td>
+                <td class="day-cell">Wed–Tue</td>
                 <td><strong>Main Clinic Medical Certificate</strong></td>
                 <td>CTH, College of Engineering (CoE), &amp; CAS (Mon–Thu doctor hours)</td>
                 <td><span class="chip chip-neutral">Medical</span></td>
               </tr>
               <tr data-item data-category="medical" data-start-date="2026-11-25" data-end-date="2026-12-02">
                 <td class="date-cell">Nov 25 – Dec 2, 2026 <span class="countdown-badge" data-row-countdown></span></td>
-                <td>Wed–Wed</td>
+                <td class="day-cell">Wed–Wed</td>
                 <td><strong>Main Clinic Medical Certificate</strong></td>
                 <td>Yu An Log – CBA &amp; College of Computing Studies (CCS)</td>
                 <td><span class="chip chip-neutral">Medical</span></td>
